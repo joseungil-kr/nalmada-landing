@@ -77,10 +77,20 @@ h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);li
 .card:hover .go svg,.card:focus-visible .go svg{transform:translateX(3px)}
 
 /* 꼬리말 */
-.foot{margin-top:clamp(40px,7vw,64px);padding-top:18px;border-top:1px solid #dde2e8;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:.84rem;color:#78838d}
-.foot nav{display:flex;flex-wrap:wrap;gap:12px}
-.foot a{text-decoration:none;border-bottom:1px solid transparent}
-.foot a:hover{border-bottom-color:#b6bec7}
+main{margin-bottom:clamp(26px,5vw,40px)}
+.site-foot{max-width:820px;margin:14px auto 0;padding:18px 16px 16px;background:#fff;border:1px solid #e2e6eb;border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05);text-align:center;font-size:.84rem;line-height:1.7;color:#5c6773}
+.site-foot a{color:#2c333a;text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap;margin:0}
+.site-foot a:hover{border-bottom-color:#c4cbd4}
+.site-foot .sf-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;margin:0 0 6px;padding:0}
+.site-foot .sf-links a{font-size:.86rem;font-weight:600}
+.site-foot .sf-links-sub{gap:2px 12px;margin:0 0 12px}
+.site-foot .sf-links-sub a{font-size:.8rem;font-weight:500;color:#52606d}
+.site-foot .sf-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;border-top:1px solid #edf0f3;padding-top:12px;font-size:.78rem;color:#78838d}
+.site-foot .sf-stats{font-weight:600;color:#5c6773}
+.site-foot .sf-stats:empty{display:none}
+.site-foot .sf-copy{color:#8a949e}
+.site-foot p{margin:0}
+@media(max-width:520px){.site-foot{padding:16px 12px 14px}.site-foot .sf-links{gap:2px 10px}}
 
 @media(prefers-reduced-motion:reduce){
   .card,.go svg{transition:none}
@@ -143,15 +153,55 @@ h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);li
     </ul>
   </main>
 
-  <footer class="foot">
-    <span>© 2026 날마다 · nalmada.net</span>
-    <nav aria-label="바로가기">
+  <footer class="site-foot" aria-label="사이트 안내">
+    <nav class="sf-links" aria-label="서비스 바로가기">
+      <a href="https://nalmada.net/">날마다</a>
       <a href="https://event.nalmada.net/">이벤트</a>
       <a href="https://event.nalmada.net/deals">핫딜</a>
       <a href="https://event.nalmada.net/trials">체험단</a>
+      <a href="https://event.nalmada.net/wins">당첨수기</a>
+      <a href="https://event.nalmada.net/pickle-tips">피클 사용팁</a>
+      <a href="https://event.nalmada.net/board">게시판</a>
+      <a href="https://event.nalmada.net/invites">초대링크</a>
     </nav>
+    <nav class="sf-links sf-links-sub" aria-label="안내 및 정책">
+      <a href="https://event.nalmada.net/guide">이용안내</a>
+      <a href="https://event.nalmada.net/faq">FAQ</a>
+      <a href="https://event.nalmada.net/about">사이트 소개</a>
+      <a href="https://event.nalmada.net/privacy">개인정보 처리방침</a>
+      <a href="https://event.nalmada.net/terms">이용약관</a>
+      <a href="https://event.nalmada.net/llms.txt">API(/llms.txt)</a>
+    </nav>
+    <div class="sf-bottom">
+      <p class="sf-stats" id="siteFootStats" aria-live="polite"></p>
+      <p class="sf-copy">© 2026 날마다 · nalmada.net</p>
+    </div>
   </footer>
 
 </div>
+<script>
+(function () {
+  var STATS_URL = 'https://event.nalmada.net/api/stats';
+  var VISIT_KEY = 'nalmadaStatVisit';
+  function fmtNum(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function renderStats(s) {
+    if (!s || typeof s.today !== 'number') return;
+    var el = document.getElementById('siteFootStats');
+    if (!el) return;
+    el.textContent = '오늘 방문 ' + fmtNum(s.today) + '명 · 누적 ' + fmtNum(s.total) + '명 · 피클 실행 ' + fmtNum(s.copies) + '회';
+  }
+  function seenVisit() { try { return sessionStorage.getItem(VISIT_KEY) === '1'; } catch (e) { return false; } }
+  function markVisit() { try { sessionStorage.setItem(VISIT_KEY, '1'); } catch (e) {} }
+  if (seenVisit()) {
+    fetch(STATS_URL).then(function (r) { return r.ok ? r.json() : null; }).then(renderStats).catch(function () {});
+  } else {
+    fetch(STATS_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'visit' }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (s) { renderStats(s); if (s) markVisit(); })
+      .catch(function () {});
+  }
+  window.nalmadaStats = { render: renderStats, url: STATS_URL };
+})();
+</script>
 </body>
 </html>
