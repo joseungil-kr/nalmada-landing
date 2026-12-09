@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>날마다 · 설문·퀴즈 경품, 최저가 핫딜, 무료 체험단</title>
 <meta name="description" content="설문·퀴즈 경품부터 최저가 핫딜, 무료 체험단까지 매일 한곳에 모아드려요. AI 비서 피클에게 맡기면 신청부터 마감 확인까지 알아서 챙깁니다.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://nalmada.net/">
+<link rel="alternate" type="text/markdown" href="https://nalmada.net/llms.txt" title="날마다 요약 (llms.txt)">
 <meta name="theme-color" content="#eef0f3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -23,7 +25,127 @@
 <meta name="twitter:image" content="https://nalmada.net/og.png">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"날마다","url":"https://nalmada.net/","inLanguage":"ko","description":"설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 모아 보여주는 날마다 안내 페이지"}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nalmada.net/#organization",
+      "name": "날마다",
+      "url": "https://nalmada.net/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://nalmada.net/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "description": "설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 무료 서비스입니다.",
+      "knowsLanguage": "ko",
+      "areaServed": "KR"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nalmada.net/#website",
+      "name": "날마다",
+      "alternateName": ["날마다.이벤트", "날마다.핫딜", "날마다.체험단"],
+      "url": "https://nalmada.net/",
+      "inLanguage": "ko",
+      "description": "설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 모아 보여주는 날마다 안내 페이지",
+      "publisher": { "@id": "https://nalmada.net/#organization" }
+    },
+    {
+      "@type": "ItemList",
+      "name": "날마다가 모아 보여주는 세 가지",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebSite",
+            "name": "날마다.이벤트",
+            "url": "https://event.nalmada.net/",
+            "description": "로그인 없이 바로 참여할 수 있는 설문·퀴즈 경품을 매일 모아둡니다."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebSite",
+            "name": "날마다.핫딜",
+            "url": "https://event.nalmada.net/deals",
+            "description": "커뮤니티 최저가 핫딜과 코스트코·롯데마트 맥스 할인상품을 한눈에 모아둡니다."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebSite",
+            "name": "날마다.체험단",
+            "url": "https://event.nalmada.net/trials",
+            "description": "무료샘플·체험단을 모아두고 피클로 바로 신청할 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "날마다는 어떤 곳인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "설문·퀴즈 경품 이벤트와 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 무료 페이지입니다. 마음에 드는 걸 고르고 프롬프트를 복사해 피클에게 붙여넣으면 응모와 신청까지 피클이 대신 챙겨 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "날마다는 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 날마다와 세 서비스는 모두 무료입니다. 사이트는 정보를 모아 보여주고, 실제 참여와 신청은 각 사이트의 공식 페이지에서 이루어집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "피클이 없어도 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 목록을 보고 직접 신청해도 됩니다. 프롬프트는 피클에게 맡길 때 쓰는 것이라 필요할 때만 복사해서 붙여넣으면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 이벤트가 올라오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "로그인 없이 참여할 수 있는 공공·기관 설문·퀴즈 경품만 올라옵니다. 추천인 코드가 붙은 링크나 개인 블로그 글은 올리지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "얼마나 자주 새로 올라오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "날마다.이벤트와 날마다.핫딜은 매일 갱신되고, 날마다.체험단은 새 공고를 확인할 때마다 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "개인정보를 맡겨도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "날마다는 이름·전화·이메일을 직접 받지 않습니다. 응모는 공식 페이지에서 피클과 함께 진행하고, 완료 기록은 사이트가 아니라 각자의 피클이 기억합니다."
+          }
+        }
+      ]
+    }
+  ]
+}
 </script>
 <style>
 @font-face{font-family:'WavvePADO';src:url('./WavvePADO-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -75,6 +197,20 @@ h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);li
 .go{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:#2c333a;margin-top:auto}
 .go svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
 .card:hover .go svg,.card:focus-visible .go svg{transform:translateX(3px)}
+
+/* 자주 묻는 질문 */
+.intro-note{margin:clamp(28px,5vw,40px) 0 0;padding:0}
+.intro-note h2,.faq h2{font-size:1.02rem;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
+.intro-note p{font-size:.94rem;color:#3b4750;margin:0 0 10px;max-width:38em}
+.faq{margin:clamp(26px,5vw,38px) 0 0;padding:20px 18px 6px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.faq details{border-top:1px solid #edf0f3;padding:12px 0}
+.faq details:first-of-type{border-top:none;padding-top:4px}
+.faq summary{font-size:.94rem;font-weight:600;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:var(--brand);font-size:.82rem;color:#c2410c;flex:none}
+.faq details p{margin:8px 0 0 20px;font-size:.9rem;color:var(--muted);line-height:1.62}
+.faq .faq-more{margin:10px 0 14px;font-size:.86rem;color:#6b7783}
+.faq .faq-more a{color:#2c333a;font-weight:600;text-decoration:none;border-bottom:1px solid #d3d9e0}
 
 /* 꼬리말 */
 main{margin-bottom:clamp(26px,5vw,40px)}
@@ -151,6 +287,37 @@ main{margin-bottom:clamp(26px,5vw,40px)}
         </a>
       </li>
     </ul>
+
+    <section class="intro-note" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">날마다는 어떤 곳인가요?</h2>
+      <p>설문·퀴즈 경품 이벤트와 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 무료 페이지예요. 마음에 드는 걸 고르고 프롬프트를 복사해 <strong>피클</strong>에게 붙여넣으면, 응모와 신청까지 피클이 대신 챙겨 줘요.</p>
+      <p>목록은 날마다.이벤트·날마다.핫딜·날마다.체험단 세 곳에 있고, 날마다는 그 세 곳으로 가는 입구 역할을 해요.</p>
+    </section>
+
+    <section class="faq" aria-labelledby="faqTitle">
+      <h2 id="faqTitle">자주 묻는 질문</h2>
+      <details>
+        <summary>날마다는 무료인가요?</summary>
+        <p>네, 날마다와 세 서비스는 모두 무료예요. 사이트는 정보를 모아 보여주고, 실제 참여와 신청은 각 사이트의 공식 페이지에서 이루어져요.</p>
+      </details>
+      <details>
+        <summary>피클이 없어도 쓸 수 있나요?</summary>
+        <p>네, 목록을 보고 직접 신청해도 돼요. 프롬프트는 피클에게 맡길 때 쓰는 거라, 필요할 때만 복사해서 붙여넣으면 돼요.</p>
+      </details>
+      <details>
+        <summary>어떤 이벤트가 올라오나요?</summary>
+        <p>로그인 없이 참여할 수 있는 공공·기관 설문·퀴즈 경품만 올라와요. 추천인 코드가 붙은 링크나 개인 블로그 글은 올리지 않아요.</p>
+      </details>
+      <details>
+        <summary>얼마나 자주 새로 올라오나요?</summary>
+        <p>날마다.이벤트와 날마다.핫딜은 매일 갱신되고, 날마다.체험단은 새 공고를 확인할 때마다 더해져요.</p>
+      </details>
+      <details>
+        <summary>개인정보를 맡겨도 되나요?</summary>
+        <p>날마다는 이름·전화·이메일을 직접 벧지 않아요. 응모는 공식 페이지에서 피클과 함께 진행하고, 완료 기록은 사이트가 아니라 각자의 피클이 기억해요.</p>
+      </details>
+      <p class="faq-more">더 궁금한 점은 <a href="https://event.nalmada.net/faq">날마다.이벤트 FAQ</a>에 모아 두었어요.</p>
+    </section>
   </main>
 
   <footer class="site-foot" aria-label="사이트 안내">

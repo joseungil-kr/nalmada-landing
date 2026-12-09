@@ -10,12 +10,14 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 전체 (CSS 포함, 외부 스크립트·CDN 없음) |
+| `index.html` | 페이지 전체 (CSS 포함, 외부 스크립트·CDN 없음). JSON-LD: Organization·WebSite·ItemList·FAQPage |
 | `WavvePADO-Regular.woff2` | 브랜드 제목용 웨이브파도체 (자체 호스팅) |
 | `og.png` | 링크 공유 미리보기 1200×630 |
 | `favicon.svg` | 파비콘 |
 | `404.html` | 없는 주소 안내 페이지 |
-| `robots.txt`, `sitemap.xml` | 검색 로봇 안내 |
+| `robots.txt`, `sitemap.xml` | 검색 로봇 안내 · AI 검색봇(GPTBot·PerplexityBot·ClaudeBot·Google-Extended 등) 허용 |
+| `llms.txt` | AI 검색·챗봇이 읽는 서비스 요약 (Markdown) |
+| `30c93f9bd6b2f97423c448abd5664b1b.txt` | IndexNow 키 파일 (Bing·Yandex 색인 알림용) |
 
 ## 로컬에서 보기
 
