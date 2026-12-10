@@ -520,7 +520,7 @@ main{margin-bottom:clamp(26px,5vw,40px)}
       if (x > w) w = x;
     }
     r.el.removeChild(probe);
-    if (w > 0) r.el.style.setProperty('--dw', w.toFixed(2) + 'px');
+    if (w > 0) r.el.style.setProperty('--dw', (w * 1.03).toFixed(2) + 'px');
   }
 
   function measureAll() {
