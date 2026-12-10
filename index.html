@@ -573,7 +573,7 @@ main{margin-bottom:clamp(26px,5vw,40px)}
     }
   }
 
-  function setNum(el, value) {
+  function setNum(el, value, dur) {
     if (!el) return;
     if (typeof value !== 'number' || !isFinite(value)) { el.textContent = '–'; return; }
     var to = Math.max(0, Math.round(value));
@@ -587,10 +587,10 @@ main{margin-bottom:clamp(26px,5vw,40px)}
     if (REDUCE) { draw(r, to); return; }
     draw(r, 0);
     var t0 = 0;
-    var dur = 1250;
+    var d = dur || 1250;
     function frame(t) {
       if (!t0) t0 = t;
-      var k = Math.min((t - t0) / dur, 1);
+      var k = Math.min((t - t0) / d, 1);
       var e = 1 - Math.pow(1 - k, 3);
       draw(r, to * e);
       if (k < 1) r.raf = requestAnimationFrame(frame);
@@ -599,13 +599,13 @@ main{margin-bottom:clamp(26px,5vw,40px)}
     r.raf = requestAnimationFrame(frame);
   }
 
-  function applyDash(s) {
+  function applyDash(s, dur) {
     var live = s.live || {};
-    setNum(document.getElementById('dashUsers'), s.users);
-    setNum(document.getElementById('dashJoins'), s.participations);
-    setNum(document.getElementById('dashEvents'), live.events);
-    setNum(document.getElementById('dashDeals'), live.deals);
-    setNum(document.getElementById('dashTrials'), live.trials);
+    setNum(document.getElementById('dashUsers'), s.users, dur);
+    setNum(document.getElementById('dashJoins'), s.participations, dur);
+    setNum(document.getElementById('dashEvents'), live.events, dur);
+    setNum(document.getElementById('dashDeals'), live.deals, dur);
+    setNum(document.getElementById('dashTrials'), live.trials, dur);
   }
 
   function whenDashVisible(fn) {
@@ -657,10 +657,10 @@ main{margin-bottom:clamp(26px,5vw,40px)}
 
   window.nalmadaStats = {
     render: renderStats,
-    replay: function () {
+    replay: function (ms) {
       if (!lastStats) return;
       for (var i = 0; i < rolls.length; i++) rolls[i].value = null;
-      applyDash(lastStats);
+      applyDash(lastStats, ms);
     },
     url: STATS_URL
   };
