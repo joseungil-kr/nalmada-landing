@@ -10,10 +10,11 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 전체 (CSS 포함, 외부 스크립트·CDN 없음). JSON-LD: Organization·WebSite·ItemList·FAQPage |
-| `WavvePADO-Regular.woff2` | 브랜드 제목용 웨이브파도체 (자체 호스팅) |
+| `index.html` | 페이지 전체 (CSS·JS 포함, 외부 스크립트·CDN 없음). 「지금 날마다」 숫자는 스플릿 플랩 롤 카운터. JSON-LD: Organization·WebSite·WebPage·ItemList·FAQPage |
+| `WavvePADO-Regular.woff2` | 브랜드 제목용 웨이브파도체 (자체 호스팅, preload) |
 | `og.png` | 링크 공유 미리보기 1200×630 |
-| `favicon.svg` | 파비콘 |
+| `favicon.svg` · `favicon-32.png` | 파비콘 (SVG·PNG 32) |
+| `apple-touch-icon.png` | iOS 홈 화면 아이콘 180×180 |
 | `404.html` | 없는 주소 안내 페이지 |
 | `robots.txt`, `sitemap.xml` | 검색 로봇 안내 · AI 검색봇(GPTBot·PerplexityBot·ClaudeBot·Google-Extended 등) 허용 |
 | `llms.txt` | AI 검색·챗봇이 읽는 서비스 요약 (Markdown) |

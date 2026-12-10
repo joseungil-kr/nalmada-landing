@@ -8,6 +8,8 @@
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="https://nalmada.net/">
 <link rel="alternate" type="text/markdown" href="https://nalmada.net/llms.txt" title="날마다 요약 (llms.txt)">
+<link rel="alternate" hreflang="ko" href="https://nalmada.net/">
+<link rel="alternate" hreflang="x-default" href="https://nalmada.net/">
 <meta name="theme-color" content="#eef0f3">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -16,6 +18,7 @@
 <meta property="og:description" content="설문·퀴즈 경품부터 최저가 핫딜, 무료 체험단까지 매일 한곳에 모아드려요. AI 비서(피클·뮤즈)에게 맡기면 신청부터 마감 확인까지 알아서 챙깁니다.">
 <meta property="og:url" content="https://nalmada.net/">
 <meta property="og:image" content="https://nalmada.net/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="날마다 — 이벤트, 핫딜, 체험단">
@@ -23,7 +26,11 @@
 <meta name="twitter:title" content="날마다 · 설문·퀴즈 경품, 최저가 핫딜, 무료 체험단">
 <meta name="twitter:description" content="설문·퀴즈 경품부터 최저가 핫딜, 무료 체험단까지 매일 한곳에 모아드려요. AI 비서(피클·뮤즈)에게 맡기면 신청부터 마감 확인까지 챙깁니다.">
 <meta name="twitter:image" content="https://nalmada.net/og.png">
+<meta name="twitter:image:alt" content="날마다 — 이벤트, 핫딜, 체험단">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="./WavvePADO-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,6 +59,24 @@
       "inLanguage": "ko",
       "description": "설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 모아 보여주는 날마다 안내 페이지",
       "publisher": { "@id": "https://nalmada.net/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://nalmada.net/#webpage",
+      "url": "https://nalmada.net/",
+      "name": "날마다 · 설문·퀴즈 경품, 최저가 핫딜, 무료 체험단",
+      "isPartOf": { "@id": "https://nalmada.net/#website" },
+      "about": { "@id": "https://nalmada.net/#organization" },
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-10",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://nalmada.net/og.png",
+        "width": 1200,
+        "height": 630
+      },
+      "description": "설문·퀴즈 경품, 최저가 핫딜, 무료 체험단을 매일 모아 보여주는 무료 페이지입니다."
     },
     {
       "@type": "ItemList",
@@ -93,13 +118,15 @@
     },
     {
       "@type": "FAQPage",
+      "@id": "https://nalmada.net/#faq",
+      "isPartOf": { "@id": "https://nalmada.net/#webpage" },
       "mainEntity": [
         {
           "@type": "Question",
           "name": "날마다는 어떤 곳인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "설문·퀴즈 경품 이벤트와 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 무료 페이지입니다. 마음에 드는 걸 고르고 프롬프트를 복사해 AI 비서(피클·뮤즈)에게 붙여넣으면 응모와 신청까지 대신 챙겨 줍니다."
+            "text": "설문·퀴즈 경품과 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 무료 페이지예요. 마음에 드는 걸 고르고 프롬프트를 복사해 AI 비서(피클·뮤즈)에게 붙여넣으면 응모와 신청까지 대신 챙겨 줘요."
           }
         },
         {
@@ -107,7 +134,7 @@
           "name": "날마다는 무료인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 날마다와 세 서비스는 모두 무료입니다. 사이트는 정보를 모아 보여주고, 실제 참여와 신청은 각 사이트의 공식 페이지에서 이루어집니다."
+            "text": "네, 날마다와 세 서비스 모두 무료예요. 실제 참여와 신청은 각 사이트의 공식 페이지에서 이루어져요."
           }
         },
         {
@@ -115,7 +142,7 @@
           "name": "피클이나 뮤즈가 없어도 쓸 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 목록을 보고 직접 신청해도 됩니다. 프롬프트는 AI 비서(피클·뮤즈)에게 맡길 때 쓰는 것이라 필요할 때만 복사해서 붙여넣으면 됩니다."
+            "text": "네, 목록을 보고 직접 신청해도 돼요. 프롬프트는 AI 비서에게 맡길 때 쓰는 거예요."
           }
         },
         {
@@ -123,7 +150,7 @@
           "name": "어떤 이벤트가 올라오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "로그인 없이 참여할 수 있는 공공·기관 설문·퀴즈 경품만 올라옵니다. 추천인 코드가 붙은 링크나 개인 블로그 글은 올리지 않습니다."
+            "text": "로그인 없이 참여할 수 있는 공공·기관 설문·퀴즈 경품만 올라와요. 추천인 코드가 붙은 링크나 개인 블로그 글은 올리지 않아요."
           }
         },
         {
@@ -131,7 +158,7 @@
           "name": "얼마나 자주 새로 올라오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "날마다.이벤트와 날마다.핫딜은 매일 갱신되고, 날마다.체험단은 새 공고를 확인할 때마다 더해집니다."
+            "text": "날마다.이벤트와 날마다.핫딜은 매일, 날마다.체험단은 새 공고가 확인될 때마다 갱신돼요."
           }
         },
         {
@@ -139,7 +166,7 @@
           "name": "개인정보를 맡겨도 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "날마다는 이름·전화·이메일을 직접 받지 않습니다. 응모는 공식 페이지에서 AI 비서와 함께 진행하고, 완료 기록은 사이트가 아니라 각자의 AI 비서가 기억합니다."
+            "text": "날마다는 이름·전화·이메일을 받지 않아요. 응모와 신청은 공식 페이지에서 진행돼요."
           }
         }
       ]
@@ -165,6 +192,7 @@ body{
 }
 .wrap{max-width:860px;margin:0 auto;padding:28px 20px 56px}
 a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
 /* 머리 */
 .masthead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(36px,7vw,64px)}
@@ -192,17 +220,16 @@ h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);li
 .card:focus-visible{outline:2px solid var(--ring);outline-offset:3px}
 .icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#2b3036 0%,#3f464f 100%);display:flex;align-items:center;justify-content:center;margin-bottom:16px;flex:none}
 .icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.name{font-size:1.06rem;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+.name{font-size:1.06rem;font-weight:700;letter-spacing:-.02em;line-height:1.45;margin:0 0 6px}
 .desc{font-size:.9rem;color:var(--muted);margin:0 0 18px;line-height:1.55;flex:1}
 .go{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:#2c333a;margin-top:auto}
 .go svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
 .card:hover .go svg,.card:focus-visible .go svg{transform:translateX(3px)}
 
 /* 사용현황 계기판 */
-.dash{margin:0 0 14px;padding:18px 18px 14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
-.dash-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:12px}
+.dash{margin:0 0 14px;padding:18px 18px 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.dash-head{margin:0 0 12px}
 .dash-head h2{font-size:.95rem;font-weight:700;letter-spacing:-.02em;margin:0}
-.dash-head p{margin:0;font-size:.78rem;color:#8a949e}
 .dash-main{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
 .dash-cell{padding:12px 14px;background:var(--accent-soft);border:1px solid #edf0f3;border-radius:12px}
 .dash-cell dt{margin:0 0 2px;font-size:.78rem;color:#6b7783;letter-spacing:-.01em}
@@ -215,15 +242,27 @@ h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);li
 .dash-live li{display:flex;flex-direction:column;gap:1px;min-width:0}
 .dash-live .k{font-size:.76rem;color:#6b7783;line-height:1.32;word-break:keep-all}
 .dash-live b{font-family:var(--brand);font-weight:400;font-size:1.22rem;line-height:1.25;letter-spacing:-.01em}
-.dash-note{margin:11px 0 0;font-size:.75rem;color:#8a949e;line-height:1.5}
-.dash-note b{font-weight:600;color:#52606d}
-@media(max-width:420px){.dash{padding:16px 14px 12px}.dash-cell{padding:10px 12px}.dash-main{gap:8px}.dash-live{padding:11px 12px 10px}.dash-live ul{gap:6px}}
-@media(min-width:720px){.dash{padding:20px 22px 16px}.dash-cell{padding:14px 18px}.dash-cell dd{font-size:2.3rem}.dash-live{padding:14px 18px 12px}.dash-live b{font-size:1.55rem}.dash-live .k{font-size:.8rem}}
 
-/* 자주 묻는 질문 */
+/* 전광판 숫자 (스플릿 플랩 롤) */
+.num{position:relative;display:inline-block;line-height:1;vertical-align:baseline;font-variant-numeric:tabular-nums}
+.roll-visual{display:inline-block;white-space:nowrap}
+.roll-col{position:relative;display:inline-block;width:var(--dw,.62em);height:1em;line-height:1;text-align:center}
+.roll-ghost{visibility:hidden}
+.roll-mask{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden}
+.roll-strip{display:block;will-change:transform}
+.roll-strip i{display:block;height:1em;line-height:1;font-style:normal;text-align:center}
+.roll-comma{display:inline-block;line-height:1;text-align:center}
+.roll-probe{position:absolute;left:0;top:-9999px;visibility:hidden;white-space:nowrap}
+
+@media(max-width:420px){.dash{padding:16px 14px 14px}.dash-cell{padding:10px 12px}.dash-main{gap:8px}.dash-live{padding:11px 12px 10px}.dash-live ul{gap:6px}}
+@media(min-width:720px){.dash{padding:20px 22px 18px}.dash-cell{padding:14px 18px}.dash-cell dd{font-size:2.3rem}.dash-live{padding:14px 18px 13px}.dash-live b{font-size:1.55rem}.dash-live .k{font-size:.8rem}}
+
+/* 소개 */
 .intro-note{margin:clamp(28px,5vw,40px) 0 0;padding:0}
 .intro-note h2,.faq h2{font-size:1.02rem;font-weight:700;letter-spacing:-.02em;margin:0 0 10px}
-.intro-note p{font-size:.94rem;color:#3b4750;margin:0 0 10px;max-width:38em}
+.intro-note p{font-size:.94rem;color:#3b4750;margin:0;max-width:38em}
+
+/* 자주 묻는 질문 */
 .faq{margin:clamp(26px,5vw,38px) 0 0;padding:20px 18px 6px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
 .faq details{border-top:1px solid #edf0f3;padding:12px 0}
 .faq details:first-of-type{border-top:none;padding-top:4px}
@@ -271,10 +310,9 @@ main{margin-bottom:clamp(26px,5vw,40px)}
       <p class="lead">설문·퀴즈 경품부터 최저가 핫딜, 무료 체험단까지 매일 한곳에 모아드려요. <strong>AI 비서(피클·뮤즈)</strong>에게 맡기면 신청부터 마감 확인까지 알아서 챙겨 줍니다.</p>
     </section>
 
-    <section class="dash" aria-labelledby="dashTitle">
+    <section class="dash" id="dash" aria-labelledby="dashTitle">
       <div class="dash-head">
         <h2 id="dashTitle">지금 날마다</h2>
-        <p>볼 때마다 새로 세는 숫자예요</p>
       </div>
       <dl class="dash-main">
         <div class="dash-cell">
@@ -294,7 +332,6 @@ main{margin-bottom:clamp(26px,5vw,40px)}
           <li><span class="k">체험단</span><b><span id="dashTrials">–</span><em>개</em></b></li>
         </ul>
       </div>
-      <p class="dash-note">누적 참여건수는 <b>개별 프롬프트 + 일괄 프롬프트 × 이벤트 수</b>로 계산해요. 핫딜은 코스트코·롯데마트 맥스 전단까지 더한 수예요.</p>
     </section>
 
     <ul class="services">
@@ -303,8 +340,8 @@ main{margin-bottom:clamp(26px,5vw,40px)}
           <span class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M3 8.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M12 6.5v11" stroke-dasharray="1.5 2.5"/></svg>
           </span>
-          <span class="name">날마다.이벤트</span>
-          <span class="desc">로그인 없이 바로 참여할 수 있는 설문·퀴즈 경품을 매일 모아둬요. AI 비서가 매일 체크해서 새 이벤트에 참여합니다.</span>
+          <h3 class="name">날마다.이벤트</h3>
+          <span class="desc">로그인 없이 바로 참여할 수 있는 설문·퀴즈 경품을 매일 모아둬요.</span>
           <span class="go">이벤트 보기
             <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </span>
@@ -315,8 +352,8 @@ main{margin-bottom:clamp(26px,5vw,40px)}
           <span class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M20.6 12.3 12.3 20.6a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4V5a2 2 0 0 1 2-2h8.1a2 2 0 0 1 1.4.6l6.3 6.3a2 2 0 0 1 0 2.8z"/><circle cx="7.8" cy="7.8" r="1.5"/></svg>
           </span>
-          <span class="name">날마다.핫딜</span>
-          <span class="desc">커뮤니티 최저가 핫딜과 코스트코 할인정보, 롯데마트 맥스 할인상품을 한눈에 볼 수 있어요.</span>
+          <h3 class="name">날마다.핫딜</h3>
+          <span class="desc">커뮤니티 최저가 핫딜과 코스트코·롯데마트 맥스 할인상품을 한눈에 볼 수 있어요.</span>
           <span class="go">핫딜 보기
             <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
           </span>
@@ -327,7 +364,7 @@ main{margin-bottom:clamp(26px,5vw,40px)}
           <span class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M3.5 8.5h17v11a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M2.5 4.5h19v4h-19z"/><path d="M12 4.5V21"/><path d="M12 4.5S10.8 1.5 8.6 2.2C6.9 2.8 7.6 4.5 12 4.5zm0 0s1.2-3 3.4-2.3c1.7.6 1 2.3-3.4 2.3z"/></svg>
           </span>
-          <span class="name">날마다.체험단</span>
+          <h3 class="name">날마다.체험단</h3>
           <span class="desc">무료샘플·체험단을 모아두고 AI 비서(피클·뮤즈)로 바로 신청할 수 있어요.</span>
           <span class="go">체험단 보기
             <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -338,19 +375,18 @@ main{margin-bottom:clamp(26px,5vw,40px)}
 
     <section class="intro-note" aria-labelledby="aboutTitle">
       <h2 id="aboutTitle">날마다는 어떤 곳인가요?</h2>
-      <p>설문·퀴즈 경품 이벤트와 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 무료 페이지예요. 마음에 드는 걸 고르고 프롬프트를 복사해 <strong>AI 비서(피클·뮤즈)</strong>에게 붙여넣으면, 응모와 신청까지 대신 챙겨 줘요.</p>
-      <p>목록은 날마다.이벤트, 날마다.핫딜, 날마다.체험단 세 곳에 있고, 날마다는 그 세 곳으로 가는 입구 역할을 해요.</p>
+      <p>설문·퀴즈 경품과 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 무료 페이지예요. 마음에 드는 걸 고르고 프롬프트를 복사해 <strong>AI 비서(피클·뮤즈)</strong>에게 붙여넣으면 응모와 신청까지 대신 챙겨 줘요.</p>
     </section>
 
     <section class="faq" aria-labelledby="faqTitle">
       <h2 id="faqTitle">자주 묻는 질문</h2>
       <details>
         <summary>날마다는 무료인가요?</summary>
-        <p>네, 날마다와 세 서비스는 모두 무료예요. 사이트는 정보를 모아 보여주고, 실제 참여와 신청은 각 사이트의 공식 페이지에서 이루어져요.</p>
+        <p>네, 날마다와 세 서비스 모두 무료예요. 실제 참여와 신청은 각 사이트의 공식 페이지에서 이루어져요.</p>
       </details>
       <details>
         <summary>피클이나 뮤즈가 없어도 쓸 수 있나요?</summary>
-        <p>네, 목록을 보고 직접 신청해도 돼요. 프롬프트는 AI 비서(피클·뮤즈)에게 맡길 때 쓰는 거라, 필요할 때만 복사해서 붙여넣으면 돼요.</p>
+        <p>네, 목록을 보고 직접 신청해도 돼요. 프롬프트는 AI 비서에게 맡길 때 쓰는 거예요.</p>
       </details>
       <details>
         <summary>어떤 이벤트가 올라오나요?</summary>
@@ -358,11 +394,11 @@ main{margin-bottom:clamp(26px,5vw,40px)}
       </details>
       <details>
         <summary>얼마나 자주 새로 올라오나요?</summary>
-        <p>날마다.이벤트와 날마다.핫딜은 매일 갱신되고, 날마다.체험단은 새 공고를 확인할 때마다 더해져요.</p>
+        <p>날마다.이벤트와 날마다.핫딜은 매일, 날마다.체험단은 새 공고가 확인될 때마다 갱신돼요.</p>
       </details>
       <details>
         <summary>개인정보를 맡겨도 되나요?</summary>
-        <p>날마다는 이름·전화·이메일을 직접 받지 않아요. 응모는 공식 페이지에서 AI 비서와 함께 진행하고, 완료 기록은 사이트가 아니라 각자의 AI 비서가 기억해요.</p>
+        <p>날마다는 이름·전화·이메일을 받지 않아요. 응모와 신청은 공식 페이지에서 진행돼요.</p>
       </details>
       <p class="faq-more">더 궁금한 점은 <a href="https://event.nalmada.net/faq">날마다.이벤트 FAQ</a>에 모아 두었어요.</p>
     </section>
@@ -399,37 +435,156 @@ main{margin-bottom:clamp(26px,5vw,40px)}
 (function () {
   var STATS_URL = 'https://event.nalmada.net/api/stats';
   var VISIT_KEY = 'nalmadaStatVisit';
-  var DASH = {
-    users: document.getElementById('dashUsers'),
-    joins: document.getElementById('dashJoins'),
-    events: document.getElementById('dashEvents'),
-    deals: document.getElementById('dashDeals'),
-    trials: document.getElementById('dashTrials')
-  };
-  function fmtNum(n) { return Number(n || 0).toLocaleString('ko-KR'); }
-  function put(el, v) {
-    if (!el) return;
-    el.textContent = (typeof v === 'number' && isFinite(v)) ? fmtNum(v) : '–';
+  var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rolls = [];
+  var dashApplied = false;
+
+  function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+  /* ---- 전광판(스플릿 플랩) 숫자 ---- */
+  function makeRoll(el) {
+    if (el.__roll) return el.__roll;
+    el.textContent = '';
+    el.classList.add('num');
+    var sr = document.createElement('span');
+    sr.className = 'sr-only';
+    var visual = document.createElement('span');
+    visual.className = 'roll-visual';
+    visual.setAttribute('aria-hidden', 'true');
+    el.appendChild(sr);
+    el.appendChild(visual);
+    var r = { el: el, sr: sr, visual: visual, cols: [], n: 0, raf: 0, value: null };
+    el.__roll = r;
+    rolls.push(r);
+    return r;
   }
-  function renderDash(s) {
-    if (!s) return;
-    var live = s.live || {};
-    put(DASH.users, s.users);
-    put(DASH.joins, s.participations);
-    put(DASH.events, live.events);
-    put(DASH.deals, live.deals);
-    put(DASH.trials, live.trials);
-  }
-  function renderStats(s) {
-    if (!s || typeof s.today !== 'number') return;
-    var el = document.getElementById('siteFootStats');
-    if (el) {
-      el.textContent = '오늘 방문 ' + fmtNum(s.today) + '명 · 누적 ' + fmtNum(s.total) + '명 · AI 비서 실행 ' + fmtNum(s.copies) + '회';
+
+  function measure(r) {
+    if (!r.cols.length) return;
+    var probe = document.createElement('span');
+    probe.className = 'roll-probe';
+    r.el.appendChild(probe);
+    var w = 0;
+    for (var d = 0; d < 10; d++) {
+      probe.textContent = String(d);
+      var x = probe.getBoundingClientRect().width;
+      if (x > w) w = x;
     }
-    renderDash(s);
+    r.el.removeChild(probe);
+    if (w > 0) r.el.style.setProperty('--dw', w.toFixed(2) + 'px');
   }
+
+  function measureAll() {
+    for (var i = 0; i < rolls.length; i++) measure(rolls[i]);
+  }
+
+  function buildColumns(r, digits) {
+    r.visual.textContent = '';
+    r.cols = [];
+    for (var i = digits - 1; i >= 0; i--) {
+      if (i < digits - 1 && (i + 1) % 3 === 0) {
+        var comma = document.createElement('span');
+        comma.className = 'roll-comma';
+        comma.textContent = ',';
+        r.visual.appendChild(comma);
+      }
+      var col = document.createElement('span');
+      col.className = 'roll-col';
+      var ghost = document.createElement('span');
+      ghost.className = 'roll-ghost';
+      ghost.textContent = '0';
+      var mask = document.createElement('span');
+      mask.className = 'roll-mask';
+      var strip = document.createElement('span');
+      strip.className = 'roll-strip';
+      for (var d = 0; d < 11; d++) {
+        var cell = document.createElement('i');
+        cell.textContent = String(d % 10);
+        strip.appendChild(cell);
+      }
+      mask.appendChild(strip);
+      col.appendChild(ghost);
+      col.appendChild(mask);
+      r.visual.appendChild(col);
+      r.cols[i] = strip;
+    }
+    r.n = digits;
+    measure(r);
+  }
+
+  function draw(r, value) {
+    for (var i = 0; i < r.n; i++) {
+      var p = value / Math.pow(10, i);
+      var whole = Math.floor(p);
+      var frac = p - whole;
+      var pos = whole % 10 + frac;
+      r.cols[i].style.transform = 'translate3d(0,' + (-pos).toFixed(4) + 'em,0)';
+    }
+  }
+
+  function setNum(el, value) {
+    if (!el) return;
+    if (typeof value !== 'number' || !isFinite(value)) { el.textContent = '–'; return; }
+    var to = Math.max(0, Math.round(value));
+    var digits = String(to).length;
+    var r = makeRoll(el);
+    if (digits !== r.n) buildColumns(r, digits);
+    r.sr.textContent = fmt(to);
+    if (r.value === to) return;
+    r.value = to;
+    cancelAnimationFrame(r.raf);
+    if (REDUCE) { draw(r, to); return; }
+    draw(r, 0);
+    var t0 = 0;
+    var dur = 1250;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var k = Math.min((t - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - k, 3);
+      draw(r, to * e);
+      if (k < 1) r.raf = requestAnimationFrame(frame);
+      else draw(r, to);
+    }
+    r.raf = requestAnimationFrame(frame);
+  }
+
+  function applyDash(s) {
+    var live = s.live || {};
+    setNum(document.getElementById('dashUsers'), s.users);
+    setNum(document.getElementById('dashJoins'), s.participations);
+    setNum(document.getElementById('dashEvents'), live.events);
+    setNum(document.getElementById('dashDeals'), live.deals);
+    setNum(document.getElementById('dashTrials'), live.trials);
+  }
+
+  function whenDashVisible(fn) {
+    var el = document.getElementById('dash');
+    if (!el || !('IntersectionObserver' in window)) { fn(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { io.disconnect(); fn(); return; }
+      }
+    }, { threshold: 0.2 });
+    io.observe(el);
+  }
+
+  function renderStats(s) {
+    if (!s) return;
+    if (typeof s.today === 'number') {
+      var el = document.getElementById('siteFootStats');
+      if (el) {
+        el.textContent = '오늘 방문 ' + fmt(s.today) + '명 · 누적 ' + fmt(s.total) + '명 · AI 비서 실행 ' + fmt(s.copies) + '회';
+      }
+    }
+    if (!dashApplied) {
+      dashApplied = true;
+      whenDashVisible(function () { applyDash(s); });
+    }
+  }
+
   function seenVisit() { try { return sessionStorage.getItem(VISIT_KEY) === '1'; } catch (e) { return false; } }
   function markVisit() { try { sessionStorage.setItem(VISIT_KEY, '1'); } catch (e) {} }
+
   if (seenVisit()) {
     fetch(STATS_URL).then(function (r) { return r.ok ? r.json() : null; }).then(renderStats).catch(function () {});
   } else {
@@ -438,6 +593,16 @@ main{margin-bottom:clamp(26px,5vw,40px)}
       .then(function (s) { renderStats(s); if (s) markVisit(); })
       .catch(function () {});
   }
+
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(measureAll).catch(function () {});
+  }
+  var resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(measureAll, 150);
+  });
+
   window.nalmadaStats = { render: renderStats, url: STATS_URL };
 })();
 </script>
