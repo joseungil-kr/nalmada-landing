@@ -487,6 +487,7 @@ main{margin-bottom:clamp(26px,5vw,40px)}
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rolls = [];
   var dashApplied = false;
+  var lastStats = null;
 
   function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
 
@@ -620,6 +621,7 @@ main{margin-bottom:clamp(26px,5vw,40px)}
 
   function renderStats(s) {
     if (!s) return;
+    lastStats = s;
     if (typeof s.today === 'number') {
       var el = document.getElementById('siteFootStats');
       if (el) {
@@ -653,7 +655,15 @@ main{margin-bottom:clamp(26px,5vw,40px)}
     resizeTimer = setTimeout(measureAll, 150);
   });
 
-  window.nalmadaStats = { render: renderStats, url: STATS_URL };
+  window.nalmadaStats = {
+    render: renderStats,
+    replay: function () {
+      if (!lastStats) return;
+      for (var i = 0; i < rolls.length; i++) rolls[i].value = null;
+      applyDash(lastStats);
+    },
+    url: STATS_URL
+  };
 })();
 </script>
 </body>
