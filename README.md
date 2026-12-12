@@ -20,6 +20,14 @@
 | `llms.txt` | AI 검색·챗봇이 읽는 서비스 요약 (Markdown) |
 | `30c93f9bd6b2f97423c448abd5664b1b.txt` | IndexNow 키 파일 (Bing·Yandex 색인 알림용) |
 
+## 검사
+
+```bash
+/workspace/tmp-node/nodejs/bin/node tests/counter_roll_test.mjs
+```
+
+「지금 날마다」 전광판 카운터가 199·599처럼 아래 자리가 9로 끝나는 값에서도 윗자리를 1·5에 딱 맞춰 멈추는지, 애니메이션 중에는 윗자리가 따라 넘어가는지 확인합니다(5건). `index.html`의 `draw()`를 그대로 떼어 내 숫자판만 흉내 냅니다.
+
 ## 로컬에서 보기
 
 ```bash
