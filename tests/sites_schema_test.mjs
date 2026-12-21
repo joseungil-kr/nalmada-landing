@@ -19,11 +19,11 @@ const AUTH = ['none', 'login', 'blocked_risk'];
 const REQUIRED_STR = ['id', 'name', 'url', 'domain', 'category', 'description', 'auth_level', 'auth_note', 'ai_tip', 'prompt_template'];
 const REQUIRED_BOOL = ['has_llms_txt', 'has_api', 'has_mcp'];
 
-ok('최상위 스키마·개수(40~50곳)와 카테고리 6종', () => {
+ok('최상위 스키마·개수(40~80곳)와 카테고리 6종', () => {
   assert.equal(data.schema, 'nalmada-portal/1');
   assert.match(data.updated_at, /^\d{4}-\d{2}-\d{2}$/);
   assert.ok(Array.isArray(data.sites));
-  assert.ok(data.sites.length >= 40 && data.sites.length <= 50, 'site count: ' + data.sites.length);
+  assert.ok(data.sites.length >= 40 && data.sites.length <= 80, 'site count: ' + data.sites.length);
   assert.equal(data.total, data.sites.length);
   assert.deepEqual(data.categories.map((c) => c.id), ['public', 'tax-law', 'life', 'health', 'ai-mcp', 'business']);
   for (const c of data.categories) {
@@ -49,28 +49,42 @@ ok('사이트 항목 필드·타입·중복 없음', () => {
   }
 });
 
-ok('승일 님 운영 사이트와 대표 공공 사이트 수록', () => {
+ok('승일 님 운영 사이트·대표 공공 사이트·두 팀 병합 사이트 수록', () => {
   const domains = new Set(data.sites.map((s) => s.domain));
   for (const d of ['event.nalmada.net', 'dongbiz.com', 'bohumcase.com', 'hongbo.interpiad.com', 'hopjelly.com',
     'haetsalzip.com', 'hanulgil.com', 'fwith.kr', 'interpiad.com',
     'gov.kr', 'hometax.go.kr', 'law.go.kr', 'data.go.kr', 'bizinfo.go.kr', 'k-startup.go.kr', 'work24.go.kr',
     'weather.go.kr', 'enuri.com', 'danawa.com', 'consumer.go.kr', 'korail.com', 'etk.srail.kr',
-    'map.naver.com', 'map.kakao.com', 'nhis.or.kr', 'hira.or.kr']) {
+    'map.naver.com', 'map.kakao.com', 'nhis.or.kr', 'hira.or.kr',
+    // 꽃이랑 팀(생활·쇼핑·교통)
+    'shopping.naver.com', 'coupang.com', 'kurly.com', 'ssg.com', 'oliveyoung.co.kr', 'cjlogistics.com',
+    'service.epost.go.kr', 'hanjin.com', 'kobus.co.kr', 'daangn.com', 'baemin.com',
+    // 백세PD 팀(공공·세무·법률·건강)
+    'korea.kr', 'smes.go.kr', 'kipris.or.kr', 'cont.insure.or.kr', 'portal.scourt.go.kr', 'ccourt.go.kr', 'klac.or.kr']) {
     assert.ok(domains.has(d), 'missing domain ' + d);
   }
 });
 
-ok('llms.txt·API·MCP 보유 수와 값이 근거와 맞음', () => {
+ok('llms.txt·API·MCP 보유 수와 값이 근거(내 실측 + 두 팀 실측)와 맞음', () => {
   const count = (k) => data.sites.filter((s) => s[k]).length;
-  assert.equal(count('has_llms_txt'), 10, 'llms.txt sites');
-  assert.equal(count('has_mcp'), 2, 'mcp sites');
+  assert.equal(count('has_llms_txt'), 11, 'llms.txt sites');
+  assert.equal(count('has_mcp'), 3, 'mcp sites');
   const mcp = data.sites.filter((s) => s.has_mcp).map((s) => s.domain).sort();
-  assert.deepEqual(mcp, ['event.nalmada.net', 'hongbo.interpiad.com']);
+  assert.deepEqual(mcp, ['event.nalmada.net', 'hongbo.interpiad.com', 'map.kakao.com']);
   for (const s of data.sites) {
     if (s.has_mcp) assert.ok(s.has_api, s.id + ' mcp implies api');
   }
   const blocked = data.sites.filter((s) => s.auth_level === 'blocked_risk').map((s) => s.domain).sort();
-  assert.deepEqual(blocked, ['danawa.com', 'map.kakao.com', 'map.naver.com', 'service.epost.go.kr']);
+  assert.deepEqual(blocked, ['coupang.com', 'danawa.com', 'kipris.or.kr', 'kobus.co.kr', 'map.kakao.com',
+    'map.naver.com', 'oliveyoung.co.kr', 'service.epost.go.kr', 'shopping.naver.com', 'smes.go.kr', 'ssg.com']);
+  // 두 팀 실측으로 바로잡은 항목
+  const byId = Object.fromEntries(data.sites.map((s) => [s.id, s]));
+  assert.equal(byId.cjlogistics.has_llms_txt, true, 'CJ대한통운 llms.txt');
+  assert.equal(byId.sbiz24.has_llms_txt, true, '소상공인24 llms.txt');
+  assert.equal(byId['kakao-map'].has_mcp, true, '카카오맵 MCP');
+  assert.equal(byId['scourt-portal'].url, 'https://portal.scourt.go.kr/', '사법정보공개포털 URL 정정');
+  assert.ok(!byId['scourt-clis'], '옛 대법원 종합법률정보 id 제거');
+  assert.ok(!byId.epost, '옛 우체국 id 제거(epost-parcel로 통일)');
 });
 
 ok('index.html — 임베드 JSON이 sites.json과 같고 디렉토리 UI 요소가 있음', () => {

@@ -1,6 +1,6 @@
 # 날마다 (nalmada.net) — 휴먼 + AI 비서 겸용 한국 사이트 링크포털
 
-> 날마다는 설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 한국어 무료 서비스입니다. 여기에 한국 공공·행정·세무·법률·생활·쇼핑·건강·보험·AI비서·MCP·사업·홍보 사이트 50곳을 무인증 가능 여부·llms.txt·API·MCP 제공 여부와 함께 정리한 링크포털을 더했습니다. 사람은 화면에서 찾고 ‘AI 프롬프트 복사’를 누르며, AI 비서는 이 파일과 `/api/sites.json`을 읽어 바로 씁니다.
+> 날마다는 설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 한국어 무료 서비스입니다. 여기에 한국 공공·행정·세무·법률·생활·쇼핑·건강·보험·AI비서·MCP·사업·홍보 사이트 66곳을 무인증 가능 여부·llms.txt·API·MCP 제공 여부와 함께 정리한 링크포털을 더했습니다. 사람은 화면에서 찾고 ‘AI 프롬프트 복사’를 누르며, AI 비서는 이 파일과 `/api/sites.json`을 읽어 바로 씁니다.
 
 ## 한 줄 요약
 - 운영 주체: 1인 사업자가 운영하는 무료 서비스 (특정 기업·기관과 제휴·후원 관계 없음)
@@ -35,7 +35,7 @@
   - `prompt_template`: 화면의 ‘AI 프롬프트 복사’ 버튼이 복사하는 실행 프롬프트
 
 ### 필터링 팁
-- 무인증만: `sites`에서 `auth_level === "none"` (30곳)
+- 무인증만: `sites`에서 `auth_level === "none"` (36곳)
 - 봇차단 주의만: `auth_level === "blocked_risk"`
 - AI가 바로 읽는 곳: `has_llms_txt === true` 또는 `has_api === true` 또는 `has_mcp === true`
 - MCP 제공: `has_mcp === true` (날마다.이벤트, 홍보 허브)
@@ -48,57 +48,68 @@
 - `blocked_risk` 사이트는 자동 접근 시도 자체를 피하고, 사용자에게 검색 링크를 안내하세요.
 
 ## 카테고리 안내
-- **공공·행정** (`public`, 10곳): 정부·지자체·공공기관의 민원, 지원사업 공고, 고용 정보를 찾아요.
-- **세무·법률** (`tax-law`, 8곳): 세금 신고, 법령·판례, 등기, 공매 정보를 찾아요.
-- **생활·쇼핑** (`life`, 11곳): 가격비교, 소비자 정보, 날씨, 기차, 지도, 통계, 청약을 찾아요.
-- **건강·보험** (`health`, 8곳): 건강보험, 병원 평가, 질병·식품 안전, 보험 분쟁 사례를 찾아요.
+- **공공·행정** (`public`, 8곳): 정부·지자체·공공기관의 민원, 지원사업 공고, 고용 정보를 찾아요.
+- **세무·법률** (`tax-law`, 10곳): 세금 신고, 법령·판례, 등기, 공매 정보를 찾아요.
+- **생활·쇼핑** (`life`, 21곳): 가격비교, 소비자 정보, 날씨, 기차, 지도, 통계, 청약을 찾아요.
+- **건강·보험** (`health`, 9곳): 건강보험, 병원 평가, 질병·식품 안전, 보험 분쟁 사례를 찾아요.
 - **AI비서·MCP** (`ai-mcp`, 6곳): llms.txt·API·MCP로 AI 비서가 바로 읽고 쓰는 사이트예요.
-- **사업·홍보** (`business`, 7곳): 마케팅, 홍보, 사업 운영 사이트와 검색 도구예요.
+- **사업·홍보** (`business`, 12곳): 마케팅, 홍보, 사업 운영 사이트와 검색 도구예요.
 
-## 대표 수록 사이트 (전체 50곳은 `/api/sites.json`)
+## 대표 수록 사이트 (전체 66곳은 `/api/sites.json`)
 
-### 공공·행정 (10곳)
-- [정부24](https://www.gov.kr/portal/main): 민원 신청과 서류 발급을 한곳에서 처리하는 대한민국 정부 민원 포털이에요. `login`
-- [복지로](https://www.bokjiro.go.kr/ssis-tbu/index.do): 복지 서비스 검색과 신청을 한곳에서 할 수 있는 보건복지부 복지 포털이에요. `login`
-- [K-Startup](https://www.k-startup.go.kr/): 창업 지원사업 공고와 창업 정보를 모아 둔 창업진흥원 운영 포털이에요. `none`
-- [기업마당](https://www.bizinfo.go.kr/): 중소기업·소상공인 지원사업 공고를 한곳에 모은 중소벤처기업부 기업 지원 포털이에요. `none`
-- [공공데이터포털](https://www.data.go.kr/): 공공기관의 데이터와 OpenAPI를 검색하고 활용신청하는 정부 공공데이터 포털이에요. `login` — API
-- [고용24](https://www.work24.go.kr/): 채용공고, 직업훈련, 취업지원 서비스를 한곳에 모은 고용노동부 고용 서비스 포털이에요. `none`
-- [소상공인24](https://www.sbiz24.kr/): 소상공인 지원사업 공고 조회와 온라인 신청을 한곳에서 하는 소상공인시장진흥공단 통합 플랫폼이에요. `none` — llms.txt
+### 공공·행정 (8곳)
+- [정부24](https://www.gov.kr/): 각종 민원 신청·발급·조회를 한 곳에서 처리하는 정부 통합 민원 포털이에요. `login` — API
+- [복지로](https://www.bokjiro.go.kr/): 중앙부처·지자체 복지서비스를 검색하고 복지급여 신청·모의계산을 하는 복지 서비스 포털이에요. `login` — API
+- [대한민국 정책브리핑](https://www.korea.kr/): 정부 부처의 보도자료·정책뉴스·브리핑 자료를 한곳에서 모아 보여주는 정책 정보 포털이에요. `none` — API
+- [공공데이터포털](https://www.data.go.kr/): 정부·공공기관의 공개 데이터와 오픈API를 검색하고 활용신청하는 국가 통합 데이터 포털이에요. `none` — API
+- [나라장터](https://www.g2b.go.kr/): 공공기관의 물품·용역·공사 입찰공고를 검색하고 전자입찰을 처리하는 조달청 전자조달 시스템이에요. `none` — API
+- [고용24](https://www.work24.go.kr/): 채용정보·직업훈련·실업급여·정부지원 일자리 등 고용 노동 서비스를 통합 제공하는 고용노동부 포털이에요. `none` — API
 - [국민신문고](https://www.epeople.go.kr/): 국민이 민원을 신청하고 처리 결과를 받는 정부 민원 통합 창구예요. `login`
-- [나라장터](https://www.g2b.go.kr/): 정부·공공기관 입찰공고와 계약 정보를 찾아보는 국가종합전자조달 포털이에요. `login`
 - [중소벤처기업부](https://www.mss.go.kr/): 중소기업·소상공인 정책과 지원사업 공고를 안내하는 중소벤처기업부 공식 사이트예요. `none`
 
-### 세무·법률 (8곳)
-- [국세청 홈택스](https://www.hometax.go.kr/): 종합소득세·부가세 신고와 세금 조회를 하는 국세청 온라인 신고 창구예요. `login`
-- [국가법령정보센터](https://www.law.go.kr/): 법률·시행령·행정규칙 등 대한민국 법령 원문을 검색하는 법제처 공식 사이트예요. `none` — API
-- [대법원 종합법률정보](https://portal.scourt.go.kr/pgp/index.on?m=PGP1001M01): 대법원·하급심 판례와 법령을 검색하는 사법정보공개포털의 종합법률정보예요. `none`
+### 세무·법률 (10곳)
+- [국세청 홈택스](https://www.hometax.go.kr/): 세금 신고·납부·환급·민원증명 발급을 처리하는 국세청 전자세무 서비스예요. `login` — API
+- [국가법령정보센터](https://www.law.go.kr/): 법률·시행령·행정규칙·판례·헌재결정례 등 국가 법령정보를 무료로 검색하는 법제처 공식 포털이에요. `none` — API
+- [사법정보공개포털](https://portal.scourt.go.kr/): 대법원·하급심 판례와 판결서 열람·사본 신청, 사건 검색을 한곳에서 제공하는 법원 공식 포털이에요. `none` — API
+- [헌법재판소](https://www.ccourt.go.kr/): 헌법재판소 결정례와 판례, 사건 진행 정보를 확인하는 헌법재판소 공식 홈페이지예요. `none` — API
+- [대한법률구조공단](https://www.klac.or.kr/): 법률상담·소송구조 등 무료 법률 지원 서비스를 안내하고 신청을 받는 법무부 산하 공단 홈페이지예요. `login`
 - [인터넷등기소](https://www.iros.go.kr/): 등기사항증명서 열람·발급과 등기 신청을 하는 대법원 인터넷등기소예요. `login`
 - [온비드](https://www.onbid.co.kr/): 국가·지자체·공공기관의 공매 물건을 검색하고 입찰하는 공공자산 처분 포털이에요. `login`
 - [찾기쉬운 생활법령정보](https://www.easylaw.go.kr/): 생활 속 법률 문제를 상황별로 풀어 놓은 법제처의 쉬운 법령 안내 사이트예요. `none`
 - [국세법령정보시스템](https://taxlaw.nts.go.kr/): 국세 법령·예규·판례와 법령 해석을 검색하는 국세청 세법 정보 시스템이에요. `none`
 - [국세청](https://www.nts.go.kr/): 세금 제도, 신고 안내, 공지사항을 제공하는 국세청 공식 누리집이에요. `none`
 
-### 생활·쇼핑 (11곳)
-- [에누리 가격비교](https://www.enuri.com/): 국내외 쇼핑몰의 상품 가격을 비교해 최저가를 찾아 주는 가격비교 사이트예요. `none`
-- [다나와](https://www.danawa.com/): 컴퓨터·가전·디지털 상품 가격비교와 견적을 제공하는 국내 가격비교 사이트예요. `blocked_risk`
-- [소비자24](https://www.consumer.go.kr/): 소비자 피해 사례, 분쟁해결 기준, 상품 비교 정보를 제공하는 소비자 포털이에요. `none`
-- [기상청 날씨누리](https://www.weather.go.kr/w/index.do): 기상청의 현재 날씨와 단기·중기 예보, 기상특보를 제공하는 공식 날씨 포털이에요. `none` — API
-- [코레일](https://www.korail.com/): KTX·무궁화호 등 열차 시간표 조회와 승차권 예매를 하는 한국철도공사 공식 사이트예요. `login`
-- [SRT](https://etk.srail.kr/): 수서발 고속열차 SRT의 시간표 조회와 승차권 예매를 하는 SR 공식 사이트예요. `login`
-- [우체국 배송조회](https://service.epost.go.kr/): 우체국 등기·소포·택배의 배송 상태를 조회하는 우정사업본부 배송조회 사이트예요. `blocked_risk`
-- [네이버 지도](https://map.naver.com/): 장소 검색, 길찾기, 교통 정보를 제공하는 네이버 지도예요. `blocked_risk`
-- [카카오맵](https://map.kakao.com/): 장소 검색과 길찾기, 주변 정보를 제공하는 카카오 지도예요. `blocked_risk`
+### 생활·쇼핑 (21곳)
+- [다나와](https://www.danawa.com): 컴퓨터·가전·생활용품부터 자동차까지 여러 쇼핑몰의 가격을 비교해 주는 국내 대표 가격비교 사이트예요. `blocked_risk`
+- [에누리](https://www.enuri.com): 가전·휴대폰·생활용품 등을 여러 판매처의 가격으로 비교해 주는 가격비교 사이트예요. `none`
+- [네이버 쇼핑](https://shopping.naver.com): 네이버에서 여러 판매처의 상품 가격과 배송·혜택을 비교해 주는 쇼핑 서비스예요. `blocked_risk`
+- [쿠팡](https://www.coupang.com): 로켓배송으로 널리 쓰이는 국내 대표 온라인 쇼핑몰이에요. `blocked_risk` — API
+- [컬리](https://www.kurly.com): 신선식품과 생활용품을 새벽배송으로 파는 온라인 장보기 몰이에요. `none`
+- [SSG닷컴](https://www.ssg.com): 신세계·이마트 계열 상품을 한곳에서 사는 온라인 쇼핑몰이에요. `blocked_risk`
+- [올리브영](https://www.oliveyoung.co.kr): 화장품·건강기능식품·생활용품을 매장과 온라인에서 파는 뷰티·헬스 스토어예요. `blocked_risk`
+- [CJ대한통운](https://www.cjlogistics.com): 운송장 번호로 택배 배송 상태를 조회하고 택배 예약까지 할 수 있는 국내 대표 택배사예요. `none` — llms.txt·API
+- [우체국택배](https://service.epost.go.kr): 우체국 등기우편·소포의 배송 상태를 운송장 번호로 조회해요. `blocked_risk` — API
+- [한진택배](https://www.hanjin.com): 운송장 번호로 한진택배 배송 상태를 조회하고 택배 예약을 할 수 있어요. `none` — API
+- [코레일](https://www.korail.com): KTX·ITX·무궁화호 열차 시간표를 보고 승차권을 예매해요. `login` — API
+- [SRT](https://etk.srail.kr): 수서발 고속철도 SRT 승차권을 조회하고 예매해요. `login` — API
+- [고속버스티머니(KOBUS)](https://www.kobus.co.kr): 전국 고속버스 시간표를 조회하고 승차권을 예매해요. `blocked_risk` — API
+- [네이버 지도](https://map.naver.com): 장소 검색과 대중교통·자동차 길찾기, 주변 시설 찾기를 제공하는 지도 서비스예요. `blocked_risk` — API
+- [카카오맵](https://map.kakao.com): 장소 검색과 대중교통·도보·자전거 길찾기를 제공하는 지도 서비스예요. `blocked_risk` — API·MCP
+- [기상청 날씨누리](https://www.weather.go.kr): 기상청이 운영하는 날씨·기후 정보 포털이에요. `none` — API
+- [소비자24](https://www.consumer.go.kr): 공정거래위원회가 운영하는 소비자 정보·리콜·피해구제 포털이에요. `login` — API
+- [당근](https://www.daangn.com): 동네 중고거래와 지역 생활 정보를 나누는 앱·웹 서비스예요. `login`
+- [배달의민족](https://www.baemin.com): 동네 음식점 배달을 주문하는 국내 대표 배달 앱이에요. `login`
 - [KOSIS 국가통계포털](https://kosis.kr/): 인구·경제·사회 등 국가 공식 통계를 한곳에서 찾아보는 통계청 국가통계포털이에요. `none` — API
 - [청약홈](https://www.applyhome.co.kr/): 아파트·주택 청약 공고 조회와 청약 신청을 하는 한국부동산원 주택청약 포털이에요. `login`
 
-### 건강·보험 (8곳)
-- [국민건강보험공단](https://www.nhis.or.kr/): 건강보험 자격·보험료 조회와 각종 증명서 발급을 하는 국민건강보험공단 공식 사이트예요. `login`
-- [건강보험심사평가원](https://www.hira.or.kr/): 병원·약국 검색과 병원평가, 진료비 정보를 제공하는 건강보험심사평가원 공식 사이트예요. `none`
+### 건강·보험 (9곳)
+- [국민건강보험공단](https://www.nhis.or.kr/): 건강보험 자격·보험료·급여·장기요양 정보를 확인하는 국민건강보험공단 공식 포털이에요. `login` — API
+- [건강보험심사평가원](https://www.hira.or.kr/): 병원·약국·질병 정보와 의료기관 평가 결과를 확인하는 보건의료 공공기관 포털이에요. `none` — API
+- [금융감독원 파인](https://fine.fss.or.kr/): 금융회사·금융상품·민원·불법금융 정보를 확인하는 금융감독원 금융소비자 포털이에요. `none`
+- [내보험찾아줌](https://cont.insure.or.kr/): 본인 명의의 생명·손해보험 가입내역과 미청구·휴면 보험금을 조회하는 보험협회 통합조회 서비스예요. `login`
 - [질병관리청](https://www.kdca.go.kr/): 감염병 예방 정보와 예방접종 안내를 제공하는 질병관리청 공식 사이트예요. `none`
 - [보건복지부](https://www.mohw.go.kr/): 보건의료·사회복지 정책과 보도자료를 안내하는 보건복지부 공식 누리집이에요. `none` — llms.txt
 - [식품의약품안전처](https://www.mfds.go.kr/): 식품·의약품·의료기기 안전 정보와 회수·허가 정보를 제공하는 식약처 공식 사이트예요. `none`
-- [금융소비자 정보포털 파인](https://fine.fss.or.kr/): 금융 상품 비교, 금융 민원·분쟁 정보를 제공하는 금융감독원 금융소비자 포털이에요. `none`
 - [식품안전나라](https://www.foodsafetykorea.go.kr/): 식품 회수·판매중지, 검사 결과 등 식품 안전 정보를 모아 둔 식약처 포털이에요. `none`
 - [보험케이스](https://bohumcase.com/): 금융감독원 공개 보험 분쟁조정 사례를 사건별 한 페이지로 정리한 보험 사례 허브예요. `none` — llms.txt
 
@@ -110,7 +121,12 @@
 - [네이버 개발자 센터](https://developers.naver.com/): 네이버 로그인·검색·지도 등 OpenAPI를 신청하고 키를 발급받는 네이버 개발자 포털이에요. `login` — API
 - [카카오 디벨로퍼스](https://developers.kakao.com/): 카카오맵·카카오 로그인 등 카카오 API를 신청하고 관리하는 개발자 포털이에요. `login` — API
 
-### 사업·홍보 (7곳)
+### 사업·홍보 (12곳)
+- [중소벤처24](https://www.smes.go.kr/): 중소벤처기업부의 정책자금·지원사업 공고·기업확인서 등 기업 지원 서비스를 통합 제공하는 포털이에요. `blocked_risk` — API
+- [K-Startup](https://www.k-startup.go.kr/): 예비·초기 창업자와 창업기업을 위한 정부 창업지원 사업 공고·사업소개·콘텐츠를 모아둔 창업진흥원 포털이에요. `none` — API
+- [기업마당](https://www.bizinfo.go.kr/): 중앙부처·지자체·유관기관의 중소기업 지원사업 공고와 행사 정보를 통합 안내하는 중소기업 정책정보 포털이에요. `none` — API
+- [소상공인24](https://www.sbiz24.kr/): 소상공인시장진흥공단·지방정부·유관기관의 소상공인 지원사업 공고 조회·신청과 정책자금 안내를 한곳에서 제공하는 통합 포털이에요. `none` — llms.txt·API
+- [특허정보검색서비스 키프리스](https://www.kipris.or.kr/): 특허·실용신안·상표·디자인 출원과 등록 정보를 무료로 검색하는 특허청 지식재산 검색 서비스예요. `blocked_risk` — API
 - [인터피아드](https://interpiad.com/): 네이버 상위노출, 홈페이지 제작, AI 검색 최적화(GEO·AEO)를 하는 인터피아드 공식 사이트예요. `none` — llms.txt
 - [꽃이랑 근조화환](https://fwith.kr/): 전국 장례식장에 근조화환을 당일 배송하는 꽃이랑의 지역별 장례식장·가격 안내 사이트예요. `none` — llms.txt
 - [HopJelly](https://hopjelly.com/): 브라우저 게임 1,400여 개를 카테고리·언어별로 찾아 원 게임 사이트로 연결해 주는 게임 디렉토리예요. `none`
@@ -122,9 +138,10 @@
 ## AI·MCP 바로 쓰는 사이트
 - **날마다.이벤트** — MCP `POST https://event.nalmada.net/mcp` (Streamable HTTP, 도구 3종: `search_events`·`get_event_detail`·`expiring_soon`), REST `https://event.nalmada.net/api/events/search`, 정본 피드 `https://event.nalmada.net/events.json`. 자세한 계약은 `https://event.nalmada.net/llms.txt`.
 - **홍보 허브** — MCP `POST https://hongbo.interpiad.com/mcp`, REST `https://hongbo.interpiad.com/api/v1/*`, 사람용 홈 `https://hongbo.interpiad.com/`. 무료는 하루 1건 등록.
+- **카카오맵 MCP** — 카카오 공식 PlayMCP(`https://playmcp.kakao.com/mcp`)의 '카카오맵' 서버(장소 검색·대중교통·도보·자전거 길찾기). 카카오계정 OAuth 필요, 베타.
 - **동네장사** — `https://dongbiz.com/llms.txt`, `GET https://dongbiz.com/api/ai/rank`, `/api/ai/keywords`, `/api/ai/place`.
 - **보험케이스** — `https://bohumcase.com/llms.txt`, 사례 JSON `https://bohumcase.com/data/cases.json`.
-- **보건복지부·소상공인24** — 자체 `/llms.txt`를 제공합니다.
+- **보건복지부·소상공인24·CJ대한통운** — 자체 `/llms.txt`를 제공합니다.
 
 ## 세 가지 서비스
 - [날마다.이벤트](https://event.nalmada.net/): 로그인 없이 바로 참여할 수 있는 공공·기관 설문·퀴즈 경품을 매일 모아둡니다. 추천인 코드 0건, 선택·마케팅 동의는 자동으로 체크하지 않습니다.
@@ -141,7 +158,7 @@ AI 비서 없이 목록을 보고 직접 신청해도 됩니다. 프롬프트는
 
 ## 자주 묻는 질문
 - **날마다는 무료인가요?** 네, 날마다와 세 서비스, 사이트 디렉토리 모두 무료입니다.
-- **사이트 디렉토리는 무엇인가요?** 한국 공공·세무·생활·건강·사업 사이트 50곳을 무인증 가능 여부·API·MCP 정보와 함께 정리한 목록입니다. `/api/sites.json`으로 AI 비서가 직접 읽을 수 있습니다.
+- **사이트 디렉토리는 무엇인가요?** 한국 공공·세무·생활·건강·사업 사이트 66곳을 무인증 가능 여부·API·MCP 정보와 함께 정리한 목록입니다. `/api/sites.json`으로 AI 비서가 직접 읽을 수 있습니다.
 - **무인증 가능은 무슨 뜻인가요?** 로그인 없이 열람·조회할 수 있는 사이트입니다. `login`은 본인인증이 필요한 사이트, `blocked_risk`는 robots.txt나 403 응답으로 자동 접근이 막힌 사이트입니다.
 - **개인정보를 맡겨도 되나요?** 날마다는 이름·전화·이메일을 직접 받지 않습니다. 응모와 신청은 각 사이트의 공식 페이지에서 진행합니다.
 
