@@ -87,7 +87,8 @@ ok('index.html — 임베드 JSON이 sites.json과 같고 디렉토리 UI 요소
   assert.ok(html.includes('class="dash"'), '전광판 영역 유지');
   assert.ok(html.includes('function draw(r, value)'), '전광판 draw() 유지');
   for (const href of ['https://event.nalmada.net/invites', 'https://event.nalmada.net/muse-invites',
-    'https://event.nalmada.net/trials', 'https://event.nalmada.net/deals']) {
+    'https://event.nalmada.net/bird-invites', 'https://event.nalmada.net/price',
+    'https://event.nalmada.net/board', 'https://event.nalmada.net/trials', 'https://event.nalmada.net/deals']) {
     assert.ok(html.includes(href), '기존 서비스 링크 ' + href);
   }
 });
