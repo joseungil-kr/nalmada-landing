@@ -12,8 +12,8 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 전체 (CSS·JS 포함, 외부 스크립트·CDN 없음). 「지금 날마다」 숫자는 스플릿 플랩 롤 카운터. 사이트 디렉토리(카테고리·검색·무인증 필터·프롬프트 복사). JSON-LD: Organization·WebSite·WebPage·CollectionPage·ItemList(사이트 66 + 서비스 5)·FAQPage |
-| `api/sites.json` | 사이트 디렉토리 정본 데이터 (스키마 `nalmada-portal/1`, 66곳, CORS `*`). `index.html`에도 같은 데이터를 `#sitesData`로 임베드 |
+| `index.html` | 페이지 전체 (CSS·JS 포함, 외부 스크립트·CDN 없음). 「지금 날마다」 숫자는 스플릿 플랩 롤 카운터. 사이트 디렉토리(카테고리·검색·무인증 필터·프롬프트 복사). JSON-LD: Organization·WebSite·WebPage·CollectionPage·ItemList(사이트 85 + 서비스 5)·FAQPage |
+| `api/sites.json` | 사이트 디렉토리 정본 데이터 (스키마 `nalmada-portal/1`, 85곳·8개 카테고리, CORS `*`). `index.html`에도 같은 데이터를 `#sitesData`로 임베드 |
 | `llms.txt` | AI 검색·챗봇이 읽는 포털 요약 — 카테고리, `api/sites.json` 구조·필터링 팁, 대표 수록 사이트, 날마다 서비스 |
 | `WavvePADO-Regular.woff2` | 브랜드 제목용 웨이브파도체 (자체 호스팅, preload) |
 | `og.png` | 링크 공유 미리보기 1200×630 |
@@ -27,8 +27,8 @@
 ## api/sites.json
 
 - 최상위: `schema`, `name`, `description`, `portal`, `updated_at`, `source_note`, `auth_levels`, `categories[]`, `total`, `counts`, `sites[]`
-- `sites[]`: `id`, `name`, `url`, `domain`, `category`(`public`·`tax-law`·`life`·`health`·`ai-mcp`·`business`), `description`, `auth_level`(`none`·`login`·`blocked_risk`), `auth_note`, `has_llms_txt`, `has_api`, `has_mcp`, `owned`, `ai_tip`, `prompt_template`
-- URL·`llms.txt`·`robots.txt`·차단 여부는 2026-12-21 HTTP로 확인했고, 꽃이랑 팀(생활·쇼핑·교통 20곳)과 백세PD 팀(공공·세무·법률·건강 20곳)의 실측 JSON을 병합했습니다. 사이트를 추가·수정할 때는 `api/sites.json`, `index.html`의 `#sitesData`·JSON-LD, `llms.txt`를 함께 맞춘 뒤 아래 검사를 돌립니다.
+- `sites[]`: `id`, `name`, `url`, `domain`, `category`(`public`·`tax-law`·`life`·`health`·`ai-mcp`·`business`·`search-news`·`entertainment`), `description`, `auth_level`(`none`·`login`·`blocked_risk`), `auth_note`, `has_llms_txt`, `has_api`, `has_mcp`, `owned`, `ai_tip`, `prompt_template`
+- URL·`llms.txt`·`robots.txt`·차단 여부는 2026-12-21 HTTP로 확인했고, 꽃이랑 팀(생활·쇼핑·교통 20곳)과 백세PD 팀(공공·세무·법률·건강 20곳)의 실측 JSON을 병합한 뒤, 검색·뉴스 9곳(`search-news`)과 엔터테인먼트·문화 10곳(`entertainment`)을 실측해 추가했습니다. 사이트를 추가·수정할 때는 `api/sites.json`, `index.html`의 `#sitesData`·JSON-LD, `llms.txt`를 함께 맞춘 뒤 아래 검사를 돌립니다.
 
 ## 검사
 

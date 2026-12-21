@@ -1,6 +1,6 @@
 # 날마다 (nalmada.net) — 휴먼 + AI 비서 겸용 한국 사이트 링크포털
 
-> 날마다는 설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 한국어 무료 서비스입니다. 여기에 한국 공공·행정·세무·법률·생활·쇼핑·건강·보험·AI비서·MCP·사업·홍보 사이트 66곳을 무인증 가능 여부·llms.txt·API·MCP 제공 여부와 함께 정리한 링크포털을 더했습니다. 사람은 화면에서 찾고 ‘AI 프롬프트 복사’를 누르며, AI 비서는 이 파일과 `/api/sites.json`을 읽어 바로 씁니다.
+> 날마다는 설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 한국어 무료 서비스입니다. 여기에 한국 공공·행정·세무·법률·생활·쇼핑·건강·보험·AI비서·MCP·사업·홍보·검색·뉴스·엔터테인먼트·문화 사이트 85곳을 무인증 가능 여부·llms.txt·API·MCP 제공 여부와 함께 정리한 링크포털을 더했습니다. 사람은 화면에서 찾고 ‘AI 프롬프트 복사’를 누르며, AI 비서는 이 파일과 `/api/sites.json`을 읽어 바로 씁니다.
 
 ## 한 줄 요약
 - 운영 주체: 1인 사업자가 운영하는 무료 서비스 (특정 기업·기관과 제휴·후원 관계 없음)
@@ -23,7 +23,7 @@
   - `name`: 사이트 이름
   - `url`: 공식 주소
   - `domain`: 도메인
-  - `category`: 카테고리 id (`public` 공공·행정, `tax-law` 세무·법률, `life` 생활·쇼핑, `health` 건강·보험, `ai-mcp` AI비서·MCP, `business` 사업·홍보)
+  - `category`: 카테고리 id (`public` 공공·행정, `tax-law` 세무·법률, `life` 생활·쇼핑, `health` 건강·보험, `ai-mcp` AI비서·MCP, `business` 사업·홍보, `search-news` 검색·뉴스, `entertainment` 엔터테인먼트·문화)
   - `description`: 한 줄 설명
   - `auth_level`: `none`(무인증 가능) | `login`(로그인·간편인증) | `blocked_risk`(봇차단 주의)
   - `auth_note`: 인증·차단에 대한 설명
@@ -35,10 +35,10 @@
   - `prompt_template`: 화면의 ‘AI 프롬프트 복사’ 버튼이 복사하는 실행 프롬프트
 
 ### 필터링 팁
-- 무인증만: `sites`에서 `auth_level === "none"` (36곳)
+- 무인증만: `sites`에서 `auth_level === "none"` (37곳)
 - 봇차단 주의만: `auth_level === "blocked_risk"`
 - AI가 바로 읽는 곳: `has_llms_txt === true` 또는 `has_api === true` 또는 `has_mcp === true`
-- MCP 제공: `has_mcp === true` (날마다.이벤트, 홍보 허브)
+- MCP 제공: `has_mcp === true` (날마다.이벤트, 홍보 허브, 카카오맵(PlayMCP), 퍼플렉시티)
 - 카테고리별: `category === "public"` 등
 - 예시: `curl -s https://nalmada.net/api/sites.json | jq '.sites[] | select(.auth_level=="none") | {name,url}'`
 
@@ -54,8 +54,10 @@
 - **건강·보험** (`health`, 9곳): 건강보험, 병원 평가, 질병·식품 안전, 보험 분쟁 사례를 찾아요.
 - **AI비서·MCP** (`ai-mcp`, 6곳): llms.txt·API·MCP로 AI 비서가 바로 읽고 쓰는 사이트예요.
 - **사업·홍보** (`business`, 12곳): 마케팅, 홍보, 사업 운영 사이트와 검색 도구예요.
+- **검색·뉴스** (`search-news`, 9곳): 포털 검색, AI 검색, 뉴스 검색과 주요 경제신문을 찾아요.
+- **엔터테인먼트·문화** (`entertainment`, 10곳): 동영상·OTT, 웹툰, 음악, 영화관, 공연 티켓 예매를 찾아요.
 
-## 대표 수록 사이트 (전체 66곳은 `/api/sites.json`)
+## 대표 수록 사이트 (전체 85곳은 `/api/sites.json`)
 
 ### 공공·행정 (8곳)
 - [정부24](https://www.gov.kr/): 각종 민원 신청·발급·조회를 한 곳에서 처리하는 정부 통합 민원 포털이에요. `login` — API
@@ -135,13 +137,37 @@
 - [네이버 서치어드바이저](https://searchadvisor.naver.com/): 네이버 검색에 사이트를 등록하고 색인·검색 노출 상태를 점검하는 네이버 웹마스터 도구예요. `login`
 - [구글 서치 콘솔](https://search.google.com/search-console/about): 구글 검색에 사이트를 등록하고 색인·검색 성과를 확인하는 구글 웹마스터 도구예요. `login`
 
+### 검색·뉴스 (9곳)
+- [네이버](https://www.naver.com/): 국내 최대 포털로 통합 검색, 뉴스, 카페·블로그, 메일·증권 등 인터넷 서비스를 한곳에서 제공해요. `blocked_risk` — API
+- [다음](https://www.daum.net/): 포털 검색, 뉴스, 카페·티스토리, 메일 등을 제공하는 카카오의 검색 포털이에요. `blocked_risk` — API
+- [구글](https://www.google.com/): 전 세계 웹 문서·이미지·뉴스·지도를 검색하는 구글의 검색 홈이에요. `blocked_risk` — API
+- [빙](https://www.bing.com/): 마이크로소프트가 운영하는 웹 검색 엔진으로, 웹·이미지·뉴스 검색과 AI 검색을 제공해요. `blocked_risk`
+- [퍼플렉시티](https://www.perplexity.ai/): 질문에 AI가 실시간 웹 검색 결과를 붙여 답하는 AI 검색 서비스예요. `blocked_risk` — API·MCP
+- [네이버 뉴스](https://news.naver.com/): 네이버가 언론사 기사를 모아 제공하는 뉴스 포털로, 분야별 헤드라인과 랭킹을 보여줘요. `blocked_risk` — API
+- [연합뉴스](https://www.yna.co.kr/): 국내 대표 뉴스 통신사 연합뉴스의 공식 뉴스 사이트로, 속보·정치·경제·사회 기사를 전해요. `blocked_risk` — API
+- [매일경제](https://www.mk.co.kr/): 경제·금융·산업·증권 뉴스를 중심으로 전하는 종합 경제신문 매일경제의 공식 사이트예요. `blocked_risk` — llms.txt
+- [한국경제](https://www.hankyung.com/): 경제·증권·산업·부동산 뉴스를 제공하는 한국경제신문의 공식 뉴스 사이트예요. `blocked_risk`
+
+### 엔터테인먼트·문화 (10곳)
+- [유튜브](https://www.youtube.com/): 전 세계 동영상을 보고 채널을 구독하며 검색·공유하는 구글의 동영상 플랫폼이에요. `none` — API
+- [넷플릭스](https://www.netflix.com/kr/): 영화·드라마·예능·다큐 등 오리지널 콘텐츠를 스트리밍으로 보는 글로벌 OTT 서비스예요. `login`
+- [티빙](https://www.tving.com/): CJ ENM이 운영하는 국내 OTT로, 드라마·예능·영화·KBO 중계를 실시간·다시보기로 제공해요. `login` — llms.txt
+- [웨이브](https://www.wavve.com/): KBS·MBC·SBS·EBS 지상파와 종편 콘텐츠를 모아 스트리밍하는 국내 OTT 서비스예요. `blocked_risk`
+- [네이버웹툰](https://comic.naver.com/): 네이버에서 연재 중인 웹툰을 작품별로 보고 요일별 목록을 제공하는 웹툰 서비스예요. `blocked_risk`
+- [멜론](https://www.melon.com/): 실시간 차트, 음원 스트리밍, 앨범·아티스트 정보를 제공하는 카카오의 음악 서비스예요. `blocked_risk`
+- [CGV](https://www.cgv.co.kr/): 전국 CGV 지점의 상영 시간표·영화 정보 조회와 예매·결제를 제공하는 멀티플렉스 영화관이에요. `blocked_risk`
+- [메가박스](https://www.megabox.co.kr/): 메가박스 지점의 상영 시간표·영화 정보를 보고 예매·결제하는 멀티플렉스 영화관 사이트예요. `blocked_risk`
+- [NOL 티켓](https://nol.yanolja.com/ticket): 구 인터파크 티켓을 잇는 NOL의 뮤지컬·콘서트·전시·스포츠 공연 티켓 예매 서비스예요. `blocked_risk`
+- [예스24 티켓](https://ticket.yes24.com/): 뮤지컬·콘서트·연극·클래식·전시 공연을 예매하는 예스24의 공연 티켓 사이트예요. `blocked_risk`
+
 ## AI·MCP 바로 쓰는 사이트
 - **날마다.이벤트** — MCP `POST https://event.nalmada.net/mcp` (Streamable HTTP, 도구 3종: `search_events`·`get_event_detail`·`expiring_soon`), REST `https://event.nalmada.net/api/events/search`, 정본 피드 `https://event.nalmada.net/events.json`. 자세한 계약은 `https://event.nalmada.net/llms.txt`.
 - **홍보 허브** — MCP `POST https://hongbo.interpiad.com/mcp`, REST `https://hongbo.interpiad.com/api/v1/*`, 사람용 홈 `https://hongbo.interpiad.com/`. 무료는 하루 1건 등록.
 - **카카오맵 MCP** — 카카오 공식 PlayMCP(`https://playmcp.kakao.com/mcp`)의 '카카오맵' 서버(장소 검색·대중교통·도보·자전거 길찾기). 카카오계정 OAuth 필요, 베타.
+- **퍼플렉시티 MCP** — 퍼플렉시티 공식 원격 MCP `https://api.perplexity.ai/mcp` (Streamable HTTP, `perplexity_search`·`perplexity_ask`·`perplexity_context`·`perplexity_research` 도구). API 키 또는 Perplexity OAuth 필요.
 - **동네장사** — `https://dongbiz.com/llms.txt`, `GET https://dongbiz.com/api/ai/rank`, `/api/ai/keywords`, `/api/ai/place`.
 - **보험케이스** — `https://bohumcase.com/llms.txt`, 사례 JSON `https://bohumcase.com/data/cases.json`.
-- **보건복지부·소상공인24·CJ대한통운** — 자체 `/llms.txt`를 제공합니다.
+- **보건복지부·소상공인24·CJ대한통운·매일경제·티빙** — 자체 `/llms.txt`를 제공합니다. (매일경제는 `/llms-full.txt`도 있어요)
 
 ## 세 가지 서비스
 - [날마다.이벤트](https://event.nalmada.net/): 로그인 없이 바로 참여할 수 있는 공공·기관 설문·퀴즈 경품을 매일 모아둡니다. 추천인 코드 0건, 선택·마케팅 동의는 자동으로 체크하지 않습니다.
@@ -158,7 +184,7 @@ AI 비서 없이 목록을 보고 직접 신청해도 됩니다. 프롬프트는
 
 ## 자주 묻는 질문
 - **날마다는 무료인가요?** 네, 날마다와 세 서비스, 사이트 디렉토리 모두 무료입니다.
-- **사이트 디렉토리는 무엇인가요?** 한국 공공·세무·생활·건강·사업 사이트 66곳을 무인증 가능 여부·API·MCP 정보와 함께 정리한 목록입니다. `/api/sites.json`으로 AI 비서가 직접 읽을 수 있습니다.
+- **사이트 디렉토리는 무엇인가요?** 한국 공공·세무·생활·건강·사업·검색·뉴스·엔터테인먼트 사이트 85곳을 무인증 가능 여부·API·MCP 정보와 함께 정리한 목록입니다. `/api/sites.json`으로 AI 비서가 직접 읽을 수 있습니다.
 - **무인증 가능은 무슨 뜻인가요?** 로그인 없이 열람·조회할 수 있는 사이트입니다. `login`은 본인인증이 필요한 사이트, `blocked_risk`는 robots.txt나 403 응답으로 자동 접근이 막힌 사이트입니다.
 - **개인정보를 맡겨도 되나요?** 날마다는 이름·전화·이메일을 직접 받지 않습니다. 응모와 신청은 각 사이트의 공식 페이지에서 진행합니다.
 
