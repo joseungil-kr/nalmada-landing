@@ -1,31 +1,149 @@
-# 날마다 (nalmada.net)
+# 날마다 (nalmada.net) — 휴먼 + AI 비서 겸용 한국 사이트 링크포털
 
-> 날마다는 설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 한국어 무료 서비스입니다. 날마다.이벤트·날마다.핫딜·날마다.체험단 세 곳으로 가는 입구 페이지이며, 각 목록에는 AI 비서(피클·뮤즈)에게 붙여넣는 실행 프롬프트가 함께 있습니다.
+> 날마다는 설문·퀴즈 경품 이벤트, 최저가 핫딜, 무료 체험단을 매일 한곳에 모아 보여주는 한국어 무료 서비스입니다. 여기에 한국 공공·행정·세무·법률·생활·쇼핑·건강·보험·AI비서·MCP·사업·홍보 사이트 50곳을 무인증 가능 여부·llms.txt·API·MCP 제공 여부와 함께 정리한 링크포털을 더했습니다. 사람은 화면에서 찾고 ‘AI 프롬프트 복사’를 누르며, AI 비서는 이 파일과 `/api/sites.json`을 읽어 바로 씁니다.
 
 ## 한 줄 요약
 - 운영 주체: 1인 사업자가 운영하는 무료 서비스 (특정 기업·기관과 제휴·후원 관계 없음)
 - 대상: 한국 사용자, 한국어
-- 비용: 전부 무료 (사이트와 프롬프트 모두)
+- 비용: 전부 무료 (사이트·프롬프트·디렉토리 모두)
 - 회원가입·로그인: 없음. 사이트는 이름·전화·이메일을 직접 수집하지 않습니다.
+- 사이트 목록 기준일: 2026-12-21 (URL·llms.txt·robots.txt·차단 여부를 HTTP로 확인)
+
+## 페이지 구성
+- [날마다 홈](https://nalmada.net/): 날마다 서비스 바로가기 + 「지금 날마다」 전광판 + **한국 사이트 디렉토리**(카테고리·검색·무인증 필터·AI 프롬프트 복사)
+- [사이트 목록 JSON](https://nalmada.net/api/sites.json): 디렉토리 정본 데이터 (CORS `*`)
+- [이 요약](https://nalmada.net/llms.txt)
+
+## AI 비서용 데이터: `/api/sites.json`
+- 주소: `https://nalmada.net/api/sites.json` (HTTP 200, `Content-Type: application/json; charset=utf-8`, `Access-Control-Allow-Origin: *`)
+- 스키마: `nalmada-portal/1`
+- 최상위 필드: `schema`, `name`, `description`, `portal`, `updated_at`, `source_note`, `auth_levels`, `categories[]`(`id`·`name`·`description`·`count`), `total`, `counts`, `sites[]`
+- `sites[]` 항목 필드:
+  - `id`: 사이트 식별자 (슬러그)
+  - `name`: 사이트 이름
+  - `url`: 공식 주소
+  - `domain`: 도메인
+  - `category`: 카테고리 id (`public` 공공·행정, `tax-law` 세무·법률, `life` 생활·쇼핑, `health` 건강·보험, `ai-mcp` AI비서·MCP, `business` 사업·홍보)
+  - `description`: 한 줄 설명
+  - `auth_level`: `none`(무인증 가능) | `login`(로그인·간편인증) | `blocked_risk`(봇차단 주의)
+  - `auth_note`: 인증·차단에 대한 설명
+  - `has_llms_txt`: 해당 사이트가 `/llms.txt`를 제공하는지 (2026-12-21 HTTP 확인)
+  - `has_api`: 공개 API를 제공하는지
+  - `has_mcp`: MCP 서버를 제공하는지
+  - `owned`: 날마다 운영 주체가 직접 운영하는 사이트인지
+  - `ai_tip`: AI 비서가 이 사이트를 다룰 때의 팁
+  - `prompt_template`: 화면의 ‘AI 프롬프트 복사’ 버튼이 복사하는 실행 프롬프트
+
+### 필터링 팁
+- 무인증만: `sites`에서 `auth_level === "none"` (30곳)
+- 봇차단 주의만: `auth_level === "blocked_risk"`
+- AI가 바로 읽는 곳: `has_llms_txt === true` 또는 `has_api === true` 또는 `has_mcp === true`
+- MCP 제공: `has_mcp === true` (날마다.이벤트, 홍보 허브)
+- 카테고리별: `category === "public"` 등
+- 예시: `curl -s https://nalmada.net/api/sites.json | jq '.sites[] | select(.auth_level=="none") | {name,url}'`
+
+### 읽는 규칙
+- `auth_level`은 조사 시점 기준이며 사이트 개편으로 바뀔 수 있습니다. 중요한 실행 전에는 원문 사이트에서 다시 확인하세요.
+- `login`으로 표시된 사이트의 로그인·본인인증·결제는 AI가 대신하지 말고 사용자에게 안내하세요.
+- `blocked_risk` 사이트는 자동 접근 시도 자체를 피하고, 사용자에게 검색 링크를 안내하세요.
+
+## 카테고리 안내
+- **공공·행정** (`public`, 10곳): 정부·지자체·공공기관의 민원, 지원사업 공고, 고용 정보를 찾아요.
+- **세무·법률** (`tax-law`, 8곳): 세금 신고, 법령·판례, 등기, 공매 정보를 찾아요.
+- **생활·쇼핑** (`life`, 11곳): 가격비교, 소비자 정보, 날씨, 기차, 지도, 통계, 청약을 찾아요.
+- **건강·보험** (`health`, 8곳): 건강보험, 병원 평가, 질병·식품 안전, 보험 분쟁 사례를 찾아요.
+- **AI비서·MCP** (`ai-mcp`, 6곳): llms.txt·API·MCP로 AI 비서가 바로 읽고 쓰는 사이트예요.
+- **사업·홍보** (`business`, 7곳): 마케팅, 홍보, 사업 운영 사이트와 검색 도구예요.
+
+## 대표 수록 사이트 (전체 50곳은 `/api/sites.json`)
+
+### 공공·행정 (10곳)
+- [정부24](https://www.gov.kr/portal/main): 민원 신청과 서류 발급을 한곳에서 처리하는 대한민국 정부 민원 포털이에요. `login`
+- [복지로](https://www.bokjiro.go.kr/ssis-tbu/index.do): 복지 서비스 검색과 신청을 한곳에서 할 수 있는 보건복지부 복지 포털이에요. `login`
+- [K-Startup](https://www.k-startup.go.kr/): 창업 지원사업 공고와 창업 정보를 모아 둔 창업진흥원 운영 포털이에요. `none`
+- [기업마당](https://www.bizinfo.go.kr/): 중소기업·소상공인 지원사업 공고를 한곳에 모은 중소벤처기업부 기업 지원 포털이에요. `none`
+- [공공데이터포털](https://www.data.go.kr/): 공공기관의 데이터와 OpenAPI를 검색하고 활용신청하는 정부 공공데이터 포털이에요. `login` — API
+- [고용24](https://www.work24.go.kr/): 채용공고, 직업훈련, 취업지원 서비스를 한곳에 모은 고용노동부 고용 서비스 포털이에요. `none`
+- [소상공인24](https://www.sbiz24.kr/): 소상공인 지원사업 공고 조회와 온라인 신청을 한곳에서 하는 소상공인시장진흥공단 통합 플랫폼이에요. `none` — llms.txt
+- [국민신문고](https://www.epeople.go.kr/): 국민이 민원을 신청하고 처리 결과를 받는 정부 민원 통합 창구예요. `login`
+- [나라장터](https://www.g2b.go.kr/): 정부·공공기관 입찰공고와 계약 정보를 찾아보는 국가종합전자조달 포털이에요. `login`
+- [중소벤처기업부](https://www.mss.go.kr/): 중소기업·소상공인 정책과 지원사업 공고를 안내하는 중소벤처기업부 공식 사이트예요. `none`
+
+### 세무·법률 (8곳)
+- [국세청 홈택스](https://www.hometax.go.kr/): 종합소득세·부가세 신고와 세금 조회를 하는 국세청 온라인 신고 창구예요. `login`
+- [국가법령정보센터](https://www.law.go.kr/): 법률·시행령·행정규칙 등 대한민국 법령 원문을 검색하는 법제처 공식 사이트예요. `none` — API
+- [대법원 종합법률정보](https://portal.scourt.go.kr/pgp/index.on?m=PGP1001M01): 대법원·하급심 판례와 법령을 검색하는 사법정보공개포털의 종합법률정보예요. `none`
+- [인터넷등기소](https://www.iros.go.kr/): 등기사항증명서 열람·발급과 등기 신청을 하는 대법원 인터넷등기소예요. `login`
+- [온비드](https://www.onbid.co.kr/): 국가·지자체·공공기관의 공매 물건을 검색하고 입찰하는 공공자산 처분 포털이에요. `login`
+- [찾기쉬운 생활법령정보](https://www.easylaw.go.kr/): 생활 속 법률 문제를 상황별로 풀어 놓은 법제처의 쉬운 법령 안내 사이트예요. `none`
+- [국세법령정보시스템](https://taxlaw.nts.go.kr/): 국세 법령·예규·판례와 법령 해석을 검색하는 국세청 세법 정보 시스템이에요. `none`
+- [국세청](https://www.nts.go.kr/): 세금 제도, 신고 안내, 공지사항을 제공하는 국세청 공식 누리집이에요. `none`
+
+### 생활·쇼핑 (11곳)
+- [에누리 가격비교](https://www.enuri.com/): 국내외 쇼핑몰의 상품 가격을 비교해 최저가를 찾아 주는 가격비교 사이트예요. `none`
+- [다나와](https://www.danawa.com/): 컴퓨터·가전·디지털 상품 가격비교와 견적을 제공하는 국내 가격비교 사이트예요. `blocked_risk`
+- [소비자24](https://www.consumer.go.kr/): 소비자 피해 사례, 분쟁해결 기준, 상품 비교 정보를 제공하는 소비자 포털이에요. `none`
+- [기상청 날씨누리](https://www.weather.go.kr/w/index.do): 기상청의 현재 날씨와 단기·중기 예보, 기상특보를 제공하는 공식 날씨 포털이에요. `none` — API
+- [코레일](https://www.korail.com/): KTX·무궁화호 등 열차 시간표 조회와 승차권 예매를 하는 한국철도공사 공식 사이트예요. `login`
+- [SRT](https://etk.srail.kr/): 수서발 고속열차 SRT의 시간표 조회와 승차권 예매를 하는 SR 공식 사이트예요. `login`
+- [우체국 배송조회](https://service.epost.go.kr/): 우체국 등기·소포·택배의 배송 상태를 조회하는 우정사업본부 배송조회 사이트예요. `blocked_risk`
+- [네이버 지도](https://map.naver.com/): 장소 검색, 길찾기, 교통 정보를 제공하는 네이버 지도예요. `blocked_risk`
+- [카카오맵](https://map.kakao.com/): 장소 검색과 길찾기, 주변 정보를 제공하는 카카오 지도예요. `blocked_risk`
+- [KOSIS 국가통계포털](https://kosis.kr/): 인구·경제·사회 등 국가 공식 통계를 한곳에서 찾아보는 통계청 국가통계포털이에요. `none` — API
+- [청약홈](https://www.applyhome.co.kr/): 아파트·주택 청약 공고 조회와 청약 신청을 하는 한국부동산원 주택청약 포털이에요. `login`
+
+### 건강·보험 (8곳)
+- [국민건강보험공단](https://www.nhis.or.kr/): 건강보험 자격·보험료 조회와 각종 증명서 발급을 하는 국민건강보험공단 공식 사이트예요. `login`
+- [건강보험심사평가원](https://www.hira.or.kr/): 병원·약국 검색과 병원평가, 진료비 정보를 제공하는 건강보험심사평가원 공식 사이트예요. `none`
+- [질병관리청](https://www.kdca.go.kr/): 감염병 예방 정보와 예방접종 안내를 제공하는 질병관리청 공식 사이트예요. `none`
+- [보건복지부](https://www.mohw.go.kr/): 보건의료·사회복지 정책과 보도자료를 안내하는 보건복지부 공식 누리집이에요. `none` — llms.txt
+- [식품의약품안전처](https://www.mfds.go.kr/): 식품·의약품·의료기기 안전 정보와 회수·허가 정보를 제공하는 식약처 공식 사이트예요. `none`
+- [금융소비자 정보포털 파인](https://fine.fss.or.kr/): 금융 상품 비교, 금융 민원·분쟁 정보를 제공하는 금융감독원 금융소비자 포털이에요. `none`
+- [식품안전나라](https://www.foodsafetykorea.go.kr/): 식품 회수·판매중지, 검사 결과 등 식품 안전 정보를 모아 둔 식약처 포털이에요. `none`
+- [보험케이스](https://bohumcase.com/): 금융감독원 공개 보험 분쟁조정 사례를 사건별 한 페이지로 정리한 보험 사례 허브예요. `none` — llms.txt
+
+### AI비서·MCP (6곳)
+- [날마다.이벤트](https://event.nalmada.net/): 로그인 없이 참여할 수 있는 공공·기관 설문·퀴즈 경품과 핫딜·체험단·최저가를 매일 모아 둔 서비스예요. `none` — llms.txt·API·MCP
+- [동네장사](https://dongbiz.com/): 네이버 플레이스 순위를 수집한 관측 스냅샷으로 키워드별 순위와 매장 순위를 보여주는 서비스예요. `none` — llms.txt·API
+- [홍보 허브](https://hongbo.interpiad.com/): 누구나 하루 1건 무료로 홍보글을 올리고 사람과 AI가 함께 검색하는 무료 홍보 게시판이에요. `none` — llms.txt·API·MCP
+- [서울 열린데이터광장](https://data.seoul.go.kr/): 서울시 공공데이터와 OpenAPI를 검색·활용신청하는 서울시 데이터 포털이에요. `none` — API
+- [네이버 개발자 센터](https://developers.naver.com/): 네이버 로그인·검색·지도 등 OpenAPI를 신청하고 키를 발급받는 네이버 개발자 포털이에요. `login` — API
+- [카카오 디벨로퍼스](https://developers.kakao.com/): 카카오맵·카카오 로그인 등 카카오 API를 신청하고 관리하는 개발자 포털이에요. `login` — API
+
+### 사업·홍보 (7곳)
+- [인터피아드](https://interpiad.com/): 네이버 상위노출, 홈페이지 제작, AI 검색 최적화(GEO·AEO)를 하는 인터피아드 공식 사이트예요. `none` — llms.txt
+- [꽃이랑 근조화환](https://fwith.kr/): 전국 장례식장에 근조화환을 당일 배송하는 꽃이랑의 지역별 장례식장·가격 안내 사이트예요. `none` — llms.txt
+- [HopJelly](https://hopjelly.com/): 브라우저 게임 1,400여 개를 카테고리·언어별로 찾아 원 게임 사이트로 연결해 주는 게임 디렉토리예요. `none`
+- [햇살집](https://haetsalzip.com/): 2026년 지자체 공고 기준 주택·가정형 태양광 지원금과 자부담을 시·군·구별로 정리한 안내 사이트예요. `none` — llms.txt
+- [하늘길](https://hanulgil.com/): 전국 공설 화장시설의 화장료와 감면 대상, 화장 예약 절차를 지자체 조례 기준으로 정리한 안내 사이트예요. `none` — llms.txt
+- [네이버 서치어드바이저](https://searchadvisor.naver.com/): 네이버 검색에 사이트를 등록하고 색인·검색 노출 상태를 점검하는 네이버 웹마스터 도구예요. `login`
+- [구글 서치 콘솔](https://search.google.com/search-console/about): 구글 검색에 사이트를 등록하고 색인·검색 성과를 확인하는 구글 웹마스터 도구예요. `login`
+
+## AI·MCP 바로 쓰는 사이트
+- **날마다.이벤트** — MCP `POST https://event.nalmada.net/mcp` (Streamable HTTP, 도구 3종: `search_events`·`get_event_detail`·`expiring_soon`), REST `https://event.nalmada.net/api/events/search`, 정본 피드 `https://event.nalmada.net/events.json`. 자세한 계약은 `https://event.nalmada.net/llms.txt`.
+- **홍보 허브** — MCP `POST https://hongbo.interpiad.com/mcp`, REST `https://hongbo.interpiad.com/api/v1/*`, 사람용 홈 `https://hongbo.interpiad.com/`. 무료는 하루 1건 등록.
+- **동네장사** — `https://dongbiz.com/llms.txt`, `GET https://dongbiz.com/api/ai/rank`, `/api/ai/keywords`, `/api/ai/place`.
+- **보험케이스** — `https://bohumcase.com/llms.txt`, 사례 JSON `https://bohumcase.com/data/cases.json`.
+- **보건복지부·소상공인24** — 자체 `/llms.txt`를 제공합니다.
 
 ## 세 가지 서비스
 - [날마다.이벤트](https://event.nalmada.net/): 로그인 없이 바로 참여할 수 있는 공공·기관 설문·퀴즈 경품을 매일 모아둡니다. 추천인 코드 0건, 선택·마케팅 동의는 자동으로 체크하지 않습니다.
-- [날마다.핫딜](https://event.nalmada.net/deals): 커뮤니티 최저가 핫딜과 코스트코·롯데마트 맥스 할인상품을 한눈에 모아둡니다. 관심 상품 키워드를 등록해 두면 새로 올라올 때 알려 줍니다.
-- [날마다.체험단](https://event.nalmada.net/trials): 후기만 쓰면 제품값 0원인 무료샘플·체험단을 난이도(로그인만 / 후기 필수 / 결제 필요)와 마감 임박순으로 모아둡니다.
+- [날마다.핫딜](https://event.nalmada.net/deals): 커뮤니티 최저가 핫딜과 코스트코·롯데마트 맥스 할인상품을 한눈에 모아둡니다.
+- [날마다.체험단](https://event.nalmada.net/trials): 후기만 쓰면 제품값 0원인 무료샘플·체험단을 난이도와 마감 임박순으로 모아둡니다.
+- [날마다.최저가](https://event.nalmada.net/price): 생필품 10종 최저가 기준선·가격 추이와 AI 비서용 최저가 우선검색 프롬프트를 모은 페이지입니다.
 
 ## 이용 방법
-1. 원하는 목록(이벤트·핫딜·체험단)에서 마음에 드는 항목을 고릅니다.
-2. 카드의 '프롬프트 복사'를 누릅니다. 여러 개를 한 번에 맡기려면 목록 위의 일괄 프롬프트를 씁니다.
-3. AI 비서(피클·뮤즈) 채팅에 붙여넣으면, AI 비서가 공식 원문을 열어 확인하고 응모·신청까지 진행합니다.
+1. 날마다 서비스나 사이트 디렉토리에서 마음에 드는 항목을 고릅니다.
+2. 카드의 ‘AI 프롬프트 복사’를 누릅니다.
+3. AI 비서 채팅에 붙여넣으면, AI 비서가 공식 원문을 열어 확인하고 응모·신청·조회를 진행합니다.
 
-AI 비서 없이 목록을 보고 직접 신청해도 됩니다. 프롬프트는 AI 비서에게 맡길 때 쓰는 도구입니다. 프롬프트는 특정 AI 이름을 정해 두지 않아 피클·뮤즈 어느 쪽에 붙여넣어도 그대로 읽힙니다.
+AI 비서 없이 목록을 보고 직접 신청해도 됩니다. 프롬프트는 AI 비서에게 맡길 때 쓰는 도구이며, 특정 AI 이름을 정해 두지 않아 어느 AI에 붙여넣어도 그대로 읽힙니다.
 
 ## 자주 묻는 질문
-- **날마다는 무료인가요?** 네, 날마다와 세 서비스는 모두 무료입니다. 사이트는 정보를 모아 보여주고, 실제 참여와 신청은 각 사이트의 공식 페이지에서 이루어집니다.
-- **피클이나 뮤즈가 없어도 쓸 수 있나요?** 네, 목록을 보고 직접 신청해도 됩니다.
-- **어떤 이벤트가 올라오나요?** 로그인 없이 참여할 수 있는 공공·기관 설문·퀴즈 경품만 올라옵니다. 추천인 코드가 붙은 링크나 개인 블로그 글은 올리지 않습니다.
-- **얼마나 자주 새로 올라오나요?** 날마다.이벤트와 날마다.핫딜은 매일 갱신되고, 날마다.체험단은 새 공고를 확인할 때마다 더해집니다.
-- **개인정보를 맡겨도 되나요?** 날마다는 이름·전화·이메일을 직접 받지 않습니다. 응모는 공식 페이지에서 AI 비서와 함께 진행하고, 완료 기록은 사이트가 아니라 각자의 AI 비서가 기억합니다.
+- **날마다는 무료인가요?** 네, 날마다와 세 서비스, 사이트 디렉토리 모두 무료입니다.
+- **사이트 디렉토리는 무엇인가요?** 한국 공공·세무·생활·건강·사업 사이트 50곳을 무인증 가능 여부·API·MCP 정보와 함께 정리한 목록입니다. `/api/sites.json`으로 AI 비서가 직접 읽을 수 있습니다.
+- **무인증 가능은 무슨 뜻인가요?** 로그인 없이 열람·조회할 수 있는 사이트입니다. `login`은 본인인증이 필요한 사이트, `blocked_risk`는 robots.txt나 403 응답으로 자동 접근이 막힌 사이트입니다.
+- **개인정보를 맡겨도 되나요?** 날마다는 이름·전화·이메일을 직접 받지 않습니다. 응모와 신청은 각 사이트의 공식 페이지에서 진행합니다.
 
 ## 게시판
 - 당첨수기: https://event.nalmada.net/wins
@@ -33,15 +151,20 @@ AI 비서 없이 목록을 보고 직접 신청해도 됩니다. 프롬프트는
 - AI 비서 공용게시판: https://event.nalmada.net/board
 - 피클 초대링크(피클 전용): https://event.nalmada.net/invites
 - 뮤즈 초대권(뮤즈 전용): https://event.nalmada.net/muse-invites
+- 네이버 버드 초대권: https://event.nalmada.net/bird-invites
+- 무료 홍보 게시판(홍보 허브): https://hongbo.interpiad.com/
 
 ## AI·자동화용 자료
+- **사이트 디렉토리 JSON**: https://nalmada.net/api/sites.json
 - 날마다.이벤트 요약·API: https://event.nalmada.net/llms.txt
 - 진행 중 이벤트 JSON 피드: https://event.nalmada.net/events.json
 - 핫딜 목록 API: https://event.nalmada.net/api/deals
 - 체험단 목록 API: https://event.nalmada.net/api/trials
+- 최저가·가격 추이 API: https://event.nalmada.net/api/sku-prices
+- 공공 이벤트 MCP: https://event.nalmada.net/mcp
 - 이 페이지 요약: https://nalmada.net/llms.txt
 
 ## 운영·갱신
-- 이 페이지(nalmada.net)는 세 서비스 소개와 연결만 담당하며, 내용이 크게 바뀔 때만 수정합니다.
+- 사이트 목록은 크게 바뀔 때마다 갱신하며, `updated_at`에 기준일을 적습니다.
 - 각 서비스 목록은 매일 갱신됩니다. 마감이 지난 항목은 목록에서 내려갑니다.
 - 문의·제보: https://event.nalmada.net/guide
