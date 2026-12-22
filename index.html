@@ -1192,6 +1192,14 @@ h1{font-family:var(--brand);font-weight:400;font-size:clamp(2.6rem,10vw,4rem);li
 .card--invite .go{color:#9c3d10;font-weight:700}
 .card--invite:hover,.card--invite:focus-visible{border-color:#8f9fb2;box-shadow:0 12px 26px rgba(15,23,42,.14)}
 
+/* 피클 미니앱 */
+.miniapps{margin:clamp(26px,5vw,38px) 0 0}
+.miniapps-head{margin:0 0 12px}
+.miniapps-head h2{font-size:1.02rem;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
+.miniapps-head p{font-size:.9rem;color:var(--muted);margin:0}
+.mini-grid{display:grid;gap:12px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media(min-width:600px){.mini-grid{grid-template-columns:repeat(2,1fr)}}
+
 /* 사용현황 계기판 */
 .dash{margin:0 0 14px;padding:18px 18px 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
 .dash-head{margin:0 0 12px}
@@ -1446,6 +1454,39 @@ main{margin-bottom:clamp(26px,5vw,40px)}
         </a>
       </li>
     </ul>
+
+    <section class="miniapps" id="pickle-miniapps" aria-labelledby="miniappsTitle">
+      <div class="miniapps-head">
+        <h2 id="miniappsTitle">피클 미니앱</h2>
+        <p>피클 앱에서 바로 여는 미니앱 2종이에요. 누르면 새 탭에서 열려요.</p>
+      </div>
+      <ul class="mini-grid">
+        <li>
+          <a class="card" href="https://pickle.com/m/RnCk1gQCZz0Ng7pZUXedCw" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 8.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z"/><path d="M12 6.5v11" stroke-dasharray="1.5 2.5"/></svg>
+            </span>
+            <h3 class="name">날마다 이벤트, 경품 자동응모</h3>
+            <span class="desc">자동으로 수집된 경품·이벤트를 불러와서 피클에게 응모시켜요.</span>
+            <span class="go">미니앱 열기
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://pickle.com/m/eysCtLuEhEkZp-tjtvGg8w" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-4 3.5v-3.5H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+            </span>
+            <h3 class="name">날마다.회화</h3>
+            <span class="desc">10개국어 여행 회화를 맵기 조절 발음 연습·피클 상황극·매일 알림으로 100일 동안 익혀요 (한·영·일 UI 전환).</span>
+            <span class="go">미니앱 열기
+              <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
     <section class="dir" id="directory" aria-labelledby="dirTitle">
       <div class="dir-head">
