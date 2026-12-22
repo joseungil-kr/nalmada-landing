@@ -137,10 +137,63 @@ ok('index.html — JSON-LD에 CollectionPage·ItemList·WebSite·FAQPage', () =>
   assert.equal(siteList.itemListElement.length, data.sites.length);
   assert.ok(siteList.itemListElement.every((it, i) => it.position === i + 1 && it.item.name && it.item.url));
   const faq = ld['@graph'].find((n) => n['@type'] === 'FAQPage');
-  assert.ok(faq.mainEntity.length >= 8);
+  assert.equal(faq.mainEntity.length, 8, 'FAQPage 8문항');
 });
 
-ok('llms.txt — 포털 목적·카테고리·sites.json 구조·대표 사이트', () => {
+ok('index.html — 초대권 카드 3장(피클·뮤즈·버드)과 데스크톱 3열·모바일 1열', () => {
+  const block = html.match(/<ul class="services services--pair">([\s\S]*?)<\/ul>/);
+  assert.ok(block, 'invite services block');
+  const cards = [...block[1].matchAll(/<a class="card card--invite" href="([^"]+)">[\s\S]*?<h3 class="name">([^<]+)<\/h3>[\s\S]*?<span class="desc">([^<]+)<\/span>/g)];
+  assert.equal(cards.length, 3, 'invite card count');
+  assert.deepEqual(cards.map((c) => c[1]), [
+    'https://event.nalmada.net/invites',
+    'https://event.nalmada.net/muse-invites',
+    'https://event.nalmada.net/bird-invites',
+  ]);
+  assert.deepEqual(cards.map((c) => c[2]), ['피클 초대권 공유', '뮤즈 초대권 공유', '버드 초대권 공유']);
+  assert.ok(cards[2][3].includes('버드'), '버드 초대권 설명');
+  assert.ok(html.includes('@media(min-width:720px){.services--pair{grid-template-columns:repeat(3,1fr)}}'), '초대권 3열');
+  assert.ok(!html.includes('.services--pair{grid-template-columns:repeat(2,1fr)'), '초대권 2열 규칙 제거');
+  assert.ok(html.includes('.services{display:grid;gap:12px;grid-template-columns:1fr;'), '모바일 1열');
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const svc = ld['@graph'].find((n) => n['@type'] === 'ItemList' && n['@id'] === 'https://nalmada.net/#service-list');
+  assert.equal(svc.name, '날마다에서 바로 가는 일곱 곳');
+  assert.equal(svc.numberOfItems, 7);
+  assert.equal(svc.itemListElement.length, 7);
+  assert.ok(svc.itemListElement.every((it, i) => it.position === i + 1));
+  assert.deepEqual(svc.itemListElement[6].item, {
+    '@type': 'WebSite',
+    name: '버드 초대권 공유',
+    url: 'https://event.nalmada.net/bird-invites',
+    description: '네이버 버드 초대링크를 주고받고 대기 없이 무료로 시작하는 게시판입니다.',
+  });
+});
+
+ok('FAQ 화면 8문항 = JSON-LD FAQPage 8문항(질문·답변 문구 동일)', () => {
+  const strip = (t) => t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const section = html.match(/<section class="faq"[\s\S]*?<\/section>/);
+  assert.ok(section, 'faq section');
+  const view = [...section[0].matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)]
+    .map((m) => ({ q: strip(m[1]), a: strip(m[2]) }));
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = ld['@graph'].find((n) => n['@type'] === 'FAQPage');
+  const entities = faq.mainEntity.map((e) => ({ q: e.name, a: e.acceptedAnswer.text }));
+  assert.equal(view.length, 8, '화면 FAQ 8문항');
+  assert.equal(entities.length, 8, 'JSON-LD FAQ 8문항');
+  assert.deepEqual(view, entities, 'FAQ 문항·답변 불일치');
+  assert.equal(view[0].q, '날마다는 어떤 곳인가요?', '누락됐던 첫 문항');
+});
+
+ok('전광판·하단 통계 라벨이 「누적 방문자」로 통일(API users 기준)', () => {
+  assert.ok(html.includes('<dt>누적 방문자</dt>'), '전광판 라벨');
+  assert.ok(!html.includes('<dt>사용자</dt>'), '옛 사용자 라벨 없음');
+  assert.ok(html.includes('setNum(document.getElementById(\'dashUsers\'), s.users, dur);'), '전광판 users 연결');
+  assert.ok(html.includes("'오늘 방문자 ' + fmt(s.today) + '명 · 누적 방문자 ' + fmt(cumulative) + '명"), '하단 통계 라벨');
+  assert.ok(html.includes("typeof s.users === 'number' ? s.users : s.total"), '하단 누적 방문자 = users');
+  assert.ok(!html.includes("· 누적 ' + fmt(s.total)"), '옛 「누적」 라벨 없음');
+});
+
+ok('llms.txt — 포털 목적·카테고리·sites.json 구조·전체 85곳 나열', () => {
   assert.ok(llms.includes('api/sites.json'));
   assert.ok(llms.includes('auth_level'));
   assert.ok(llms.includes('has_mcp'));
@@ -148,6 +201,9 @@ ok('llms.txt — 포털 목적·카테고리·sites.json 구조·대표 사이�
   for (const s of data.sites) assert.ok(llms.includes(s.url), 'site url ' + s.url);
   assert.ok(llms.includes('https://event.nalmada.net/mcp'));
   assert.ok(llms.includes('https://hongbo.interpiad.com/mcp'));
+  assert.ok(llms.includes('## 전체 사이트 디렉토리 (85곳)'), 'llms 전체 목록 제목');
+  assert.ok(!llms.includes('대표 수록 사이트'), 'llms 옛 대표 제목 없음');
+  assert.ok(llms.includes('https://event.nalmada.net/bird-invites'), 'llms 버드 초대권');
 });
 
 ok('문구 정합성 — 네 서비스·50종·8개 카테고리 나열 통일·홈 서비스 카드 4개', () => {
@@ -172,8 +228,9 @@ ok('문구 정합성 — 네 서비스·50종·8개 카테고리 나열 통일·
   assert.ok(servicesBlock[1].includes('50종'), '최저가 카드 50종 안내');
   const svc = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
     .find((n) => n['@type'] === 'ItemList' && n['@id'] === 'https://nalmada.net/#service-list');
-  assert.equal(svc.numberOfItems, 6, 'service-list 6');
+  assert.equal(svc.numberOfItems, 7, 'service-list 7');
   assert.equal(svc.itemListElement.find((it) => it.item.name === '날마다.최저가')?.item.url, 'https://event.nalmada.net/price');
+  assert.equal(svc.itemListElement.find((it) => it.item.name === '버드 초대권 공유')?.item.url, 'https://event.nalmada.net/bird-invites');
 });
 
 ok('_headers — /api/sites.json CORS·Content-Type, sitemap lastmod', () => {

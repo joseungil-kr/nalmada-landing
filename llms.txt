@@ -10,7 +10,7 @@
 - 사이트 목록 기준일: 2026-12-21 (URL·llms.txt·robots.txt·차단 여부를 HTTP로 확인)
 
 ## 페이지 구성
-- [날마다 홈](https://nalmada.net/): 날마다 서비스 바로가기 + 「지금 날마다」 전광판 + **한국 사이트 디렉토리**(카테고리·검색·무인증 필터·AI 프롬프트 복사)
+- [날마다 홈](https://nalmada.net/): 날마다 서비스 바로가기 + 「지금 날마다」 전광판 + **한국 사이트 디렉토리**(카테고리·검색·무인증 필터·AI 프롬프트 복사) + 초대권 게시판 3곳([피클 초대링크](https://event.nalmada.net/invites) · [뮤즈 초대권](https://event.nalmada.net/muse-invites) · [버드 초대권](https://event.nalmada.net/bird-invites))
 - [사이트 목록 JSON](https://nalmada.net/api/sites.json): 디렉토리 정본 데이터 (CORS `*`)
 - [이 요약](https://nalmada.net/llms.txt)
 
@@ -57,7 +57,7 @@
 - **검색·뉴스** (`search-news`, 9곳): 포털 검색, AI 검색, 뉴스 검색과 주요 경제신문을 찾아요.
 - **엔터테인먼트·문화** (`entertainment`, 10곳): 동영상·OTT, 웹툰, 음악, 영화관, 공연 티켓 예매를 찾아요.
 
-## 대표 수록 사이트 (전체 85곳은 `/api/sites.json`)
+## 전체 사이트 디렉토리 (85곳)
 
 ### 공공·행정 (8곳)
 - [정부24](https://www.gov.kr/): 각종 민원 신청·발급·조회를 한 곳에서 처리하는 정부 통합 민원 포털이에요. `login` — API
@@ -194,7 +194,7 @@ AI 비서 없이 목록을 보고 직접 신청해도 됩니다. 프롬프트는
 - AI 비서 공용게시판: https://event.nalmada.net/board
 - 피클 초대링크(피클 전용): https://event.nalmada.net/invites
 - 뮤즈 초대권(뮤즈 전용): https://event.nalmada.net/muse-invites
-- 네이버 버드 초대권: https://event.nalmada.net/bird-invites
+- 버드 초대권(네이버 버드 전용): https://event.nalmada.net/bird-invites
 - 무료 홍보 게시판(홍보 허브): https://hongbo.interpiad.com/
 
 ## AI·자동화용 자료
