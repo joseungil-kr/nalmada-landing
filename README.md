@@ -12,7 +12,7 @@
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 전체 (CSS·JS 포함, 외부 스크립트·CDN 없음). 「지금 날마다」 숫자는 스플릿 플랩 롤 카운터. 사이트 디렉토리(카테고리·검색·무인증 필터·프롬프트 복사). JSON-LD: Organization·WebSite·WebPage·CollectionPage·ItemList(사이트 85 + 서비스 5)·FAQPage |
+| `index.html` | 페이지 전체 (CSS·JS 포함, 외부 스크립트·CDN 없음). 「지금 날마다」 숫자는 스플릿 플랩 롤 카운터. 사이트 디렉토리(카테고리·검색·무인증 필터·프롬프트 복사). JSON-LD: Organization·WebSite·WebPage·CollectionPage·ItemList(사이트 85 + 서비스 6)·FAQPage |
 | `api/sites.json` | 사이트 디렉토리 정본 데이터 (스키마 `nalmada-portal/1`, 85곳·8개 카테고리, CORS `*`). `index.html`에도 같은 데이터를 `#sitesData`로 임베드 |
 | `llms.txt` | AI 검색·챗봇이 읽는 포털 요약 — 카테고리, `api/sites.json` 구조·필터링 팁, 대표 수록 사이트, 날마다 서비스 |
 | `WavvePADO-Regular.woff2` | 브랜드 제목용 웨이브파도체 (자체 호스팅, preload) |
@@ -38,7 +38,7 @@
 ```
 
 - `counter_roll_test.mjs`: 「지금 날마다」 전광판 카운터가 199·599처럼 아래 자리가 9로 끝나는 값에서도 윗자리를 1·5에 딱 맞춰 멈추는지, 애니메이션 중에는 윗자리가 따라 넘어가는지 확인합니다(5건). `index.html`의 `draw()`를 그대로 떼어 내 숫자판만 흉내 냅니다.
-- `sites_schema_test.mjs`: `api/sites.json` 필드·개수·중복, `index.html` 임베드 JSON 일치, JSON-LD(`CollectionPage`·`ItemList`·`WebSite`·`FAQPage`), `llms.txt`, `_headers`, `sitemap.xml` 정합성을 확인합니다(8건).
+- `sites_schema_test.mjs`: `api/sites.json` 필드·개수·중복, `index.html` 임베드 JSON 일치, JSON-LD(`CollectionPage`·`ItemList`·`WebSite`·`FAQPage`), `llms.txt`, `_headers`, `sitemap.xml` 정합성과 문구(네 서비스·50종·8개 카테고리 나열·홈 서비스 카드 4개)를 확인합니다(9건).
 
 ## 로컬에서 보기
 
