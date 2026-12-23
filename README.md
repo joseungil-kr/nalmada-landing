@@ -38,7 +38,7 @@
 ```
 
 - `counter_roll_test.mjs`: 「지금 날마다」 전광판 카운터가 199·599처럼 아래 자리가 9로 끝나는 값에서도 윗자리를 1·5에 딱 맞춰 멈추는지, 애니메이션 중에는 윗자리가 따라 넘어가는지 확인합니다(5건). `index.html`의 `draw()`를 그대로 떼어 내 숫자판만 흉내 냅니다.
-- `sites_schema_test.mjs`: `api/sites.json` 필드·개수·중복, `index.html` 임베드 JSON 일치, JSON-LD(`CollectionPage`·`ItemList`·`WebSite`·`FAQPage`), 초대권 카드 3장·3열 배치, FAQ 화면·JSON-LD 8문항 일치, 「누적 방문자」 라벨 통일, `llms.txt`(전체 85곳 제목·버드 초대권), `_headers`, `sitemap.xml` 정합성과 문구(네 서비스·50종·8개 카테고리 나열·홈 서비스 카드 4개)를 확인합니다(12건).
+- `sites_schema_test.mjs`: `api/sites.json` 필드·개수·중복, `index.html` 임베드 JSON 일치, JSON-LD(`CollectionPage`·`ItemList`·`WebSite`·`FAQPage`), 초대권 카드 3장·3열 배치, FAQ 화면·JSON-LD 8문항 일치, 「누적 방문자」 라벨 통일, `llms.txt`(전체 85곳 제목·버드 초대권), `_headers`, `sitemap.xml` 정합성과 문구(네 서비스·100종·8개 카테고리 나열·홈 서비스 카드 4개)를 확인합니다(12건).
 
 ## 로컬에서 보기
 

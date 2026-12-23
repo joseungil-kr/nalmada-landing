@@ -206,11 +206,11 @@ ok('llms.txt — 포털 목적·카테고리·sites.json 구조·전체 85곳 �
   assert.ok(llms.includes('https://event.nalmada.net/bird-invites'), 'llms 버드 초대권');
 });
 
-ok('문구 정합성 — 네 서비스·50종·8개 카테고리 나열 통일·홈 서비스 카드 4개', () => {
+ok('문구 정합성 — 네 서비스·100종·8개 카테고리 나열 통일·홈 서비스 카드 4개', () => {
   const catList = data.categories.map((c) => c.name).join(', ');
   assert.ok(llms.includes('## 네 가지 서비스'), 'llms 네 가지 서비스');
   assert.ok(!llms.includes('세 가지 서비스') && !llms.includes('세 서비스'), 'llms 옛 "세 서비스" 없음');
-  assert.ok(llms.includes('생필품 50종 최저가 기준선'), 'llms 50종 기준선');
+  assert.ok(llms.includes('생필품 100종 최저가 기준선'), 'llms 100종 기준선');
   assert.ok(!llms.includes('10종 최저가'), 'llms 옛 10종 없음');
   assert.ok(llms.includes(`한국 사이트 85곳(${catList})`), 'llms 카테고리 나열');
   assert.ok(!llms.includes('공공·행정·세무·법률'), 'llms 붙여쓴 카테고리 나열 없음');
@@ -225,7 +225,7 @@ ok('문구 정합성 — 네 서비스·50종·8개 카테고리 나열 통일·
   assert.deepEqual(cards.map((c) => c[1]), [
     'https://event.nalmada.net/', 'https://event.nalmada.net/deals', 'https://event.nalmada.net/trials', 'https://event.nalmada.net/price',
   ]);
-  assert.ok(servicesBlock[1].includes('50종'), '최저가 카드 50종 안내');
+  assert.ok(servicesBlock[1].includes('100종'), '최저가 카드 100종 안내');
   const svc = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
     .find((n) => n['@type'] === 'ItemList' && n['@id'] === 'https://nalmada.net/#service-list');
   assert.equal(svc.numberOfItems, 7, 'service-list 7');
